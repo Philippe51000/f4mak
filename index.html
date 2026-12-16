@@ -27,12 +27,10 @@ h2,.place{font:700 clamp(25px,3vw,34px)/1.16 Georgia,serif;color:#126559;margin:
 .station{grid-template-columns:1.24fr 1fr}.station img{aspect-ratio:4/3;object-fit:contain}
 dl{margin:20px 0 0}dl div{padding:10px 0;border-top:1px solid #ccd9d5;display:grid;grid-template-columns:38% 1fr;gap:6px}dt{font-weight:600}dd{margin:0}
 footer{border-top:3px solid #deb660}.foot b{color:#ffda8b}
-@media(max-width:850px){.hero,.station,.updates{grid-template-columns:1fr;gap:24px;padding:30px 0}.station img{order:2}nav,.foot{gap:15px}.hero img{max-width:620px}.policy{padding:20px}dl div{font-size:15px}.morse{gap:9px}.morse i{width:6px;height:6px}.morse .dash{width:16px}}
+@media(max-width:850px){.logsearch iframe{height:520px}.hero,.station,.updates{grid-template-columns:1fr;gap:24px;padding:30px 0}.station img{order:2}nav,.foot{gap:15px}.hero img{max-width:620px}.policy{padding:20px}dl div{font-size:15px}.morse{gap:9px}.morse i{width:6px;height:6px}.morse .dash{width:16px}}
 @media(max-width:560px){nav>a:not(.brand){order:3}nav .languages{margin-left:auto}nav{gap:12px 18px}.brand{flex:1}body{font-size:16px}button{padding:9px}.foot b{width:100%}}
-.logsearch{padding:24px 0}.logsearch p{margin-bottom:20px}
-.logsearch .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.logsearch label{font-weight:600}
-.logsearch input{font:600 16px monospace;text-transform:uppercase;padding:9px 12px;border:1px solid #126559;border-radius:6px;width:11em;background:white;color:#122f38}
-.logsearch button{border-radius:6px;background:#126559;border-color:#126559;color:white}.logsearch button:hover{background:#0d4a41;color:white}
+.logsearch{padding:24px 0}.logsearch p{margin-bottom:16px}
+.logsearch iframe{display:block;width:100%;height:600px;border:1px solid #c0d2ce;border-radius:8px;background:white}.logsearch .more{margin-top:10px;font-size:15px}
 html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 </style>
 </head>
@@ -51,14 +49,12 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 <div class="en"><p class="place">Philippe in Corrobert, Champagne</p><p>Welcome to my station! I earned my amateur radio licence in January 2025. I enjoy testing antennas, meeting other operators on the air and working on computer projects.</p></div>
 </div><img src="Portrait_F4MAK_2026.jpg" width="1200" height="675" alt="Portrait de Philippe, F4MAK" data-alt-fr="Portrait de Philippe, F4MAK" data-alt-en="Portrait of Philippe, F4MAK"></div></div></header>
 <main class="wrap"><div class="updates">
-<form id="log" class="logsearch" action="https://clublog.org/logsearch.php" method="get" target="_blank">
+<section id="log" class="logsearch">
 <h2><span class="fr">Cherche ton QSO</span><span class="en">Find our QSO</span></h2>
-<p class="fr">Tape ton indicatif : la recherche s’ouvre dans mon log Club Log.</p><p class="en">Enter your callsign to search my Club Log log.</p>
-<input type="hidden" name="log" value="F4MAK">
-<div class="row"><label for="call" class="fr">Indicatif</label><label for="call" class="en">Callsign</label>
-<input id="call" name="call" required maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="F4XYZ">
-<button type="submit"><span class="fr">Chercher</span><span class="en">Search</span> ↗</button></div>
-</form>
+<p class="fr">Tape ton indicatif dans la case ci-dessous et clique sur « Show contacts ».</p><p class="en">Enter your callsign below and select “Show contacts”.</p>
+<iframe src="https://clublog.org/logsearch.php?log=F4MAK&amp;iframe=1" title="Club Log · F4MAK" loading="lazy"></iframe>
+<p class="more"><a href="https://clublog.org/logsearch/F4MAK" target="_blank" rel="noopener noreferrer"><span class="fr">Ouvrir sur Club Log</span><span class="en">Open on Club Log</span> ↗</a></p>
+</section>
 <section id="qsl" class="policy">
 <div class="fr"><h2>Confirmation des QSO</h2><p>Je confirme mes contacts <strong>uniquement via Logbook of The World (LoTW)</strong>.</p><p>Après confirmation sur LoTW, tu peux me demander une carte QSL papier via le <a href="https://web.r-e-f.org/service-qsl/" target="_blank" rel="noopener noreferrer">bureau du REF</a> ou une carte numérique par e-mail.</p></div>
 <div class="en"><h2>QSL policy</h2><p>I confirm contacts <strong>exclusively through Logbook of The World (LoTW)</strong>.</p><p>Once our QSO is confirmed on LoTW, you can request a paper QSL card via the <a href="https://web.r-e-f.org/service-qsl/" target="_blank" rel="noopener noreferrer">REF QSL Bureau</a> or a digital card by email.</p></div>
@@ -90,7 +86,6 @@ for (const code of ['..-.','....-','--','.-','-.-']) {
 }
 // Le changement de langue se fait sur place, sans recharger la page.
 const buttons = document.querySelectorAll('.languages button');
-document.querySelector('.logsearch').addEventListener('submit', e => { const c = e.target.call; c.value = c.value.trim().toUpperCase(); });
 for (const button of buttons) {
   button.addEventListener('click', () => {
     document.documentElement.lang = button.lang;
