@@ -29,13 +29,18 @@ dl{margin:20px 0 0}dl div{padding:10px 0;border-top:1px solid #ccd9d5;display:gr
 footer{border-top:3px solid #deb660}.foot b{color:#ffda8b}
 @media(max-width:850px){.hero,.station,.updates{grid-template-columns:1fr;gap:24px;padding:30px 0}.station img{order:2}#news{padding:0}nav,.foot{gap:15px}.hero img{max-width:620px}.policy{padding:20px}dl div{font-size:15px}.morse{gap:9px}.morse i{width:6px;height:6px}.morse .dash{width:16px}}
 @media(max-width:560px){nav>a:not(.brand){order:3}nav .languages{margin-left:auto}nav{gap:12px 18px}.brand{flex:1}body{font-size:16px}button{padding:9px}.foot b{width:100%}}
+.logsearch{margin-top:26px;padding-top:22px;border-top:1px solid #b5cfc6}.logsearch h3{margin:0 0 8px;font:700 20px Georgia,serif;color:#126559}
+.logsearch .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.logsearch label{font-weight:600}
+.logsearch input{font:600 16px monospace;text-transform:uppercase;padding:9px 12px;border:1px solid #126559;border-radius:6px;width:11em;background:white;color:#122f38}
+.logsearch button{border-radius:6px;background:#126559;border-color:#126559;color:white}.logsearch button:hover{background:#0d4a41;color:white}
+html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 </style>
 </head>
 <body>
 <header id="top"><div class="wrap">
 <nav><a class="brand" href="#top">F4MAK</a>
 <a href="#news"><span class="fr">Actualités</span><span class="en">News</span></a>
-<a href="#qsl">QSL</a><a href="#station">Station</a>
+<a href="#qsl">QSL</a><a href="#log">Log</a><a href="#station">Station</a>
 <div class="languages"><button type="button" lang="fr" aria-pressed="true">Français</button><button type="button" lang="en" aria-pressed="false">English</button></div>
 </nav>
 <div class="hero"><div>
@@ -54,6 +59,14 @@ footer{border-top:3px solid #deb660}.foot b{color:#ffda8b}
 <div class="fr"><h2>Confirmation des QSO</h2><p>Je confirme mes contacts <strong>uniquement via Logbook of The World (LoTW)</strong>.</p><p>Après confirmation sur LoTW, tu peux me demander une carte QSL papier via le <a href="https://web.r-e-f.org/service-qsl/" target="_blank" rel="noopener noreferrer">bureau du REF</a> ou une carte numérique par e-mail.</p></div>
 <div class="en"><h2>QSL policy</h2><p>I confirm contacts <strong>exclusively through Logbook of The World (LoTW)</strong>.</p><p>Once our QSO is confirmed on LoTW, you can request a paper QSL card via the <a href="https://web.r-e-f.org/service-qsl/" target="_blank" rel="noopener noreferrer">REF QSL Bureau</a> or a digital card by email.</p></div>
 <p style="margin-top:20px"><a class="action" href="https://lotw.arrl.org/lotwuser/" target="_blank" rel="noopener noreferrer"><span class="fr">Accéder à LoTW</span><span class="en">Open LoTW</span> ↗</a></p>
+<form id="log" class="logsearch" action="https://clublog.org/logsearch.php" method="get" target="_blank">
+<h3><span class="fr">Cherche ton QSO</span><span class="en">Find our QSO</span></h3>
+<p class="fr">Tape ton indicatif : la recherche s’ouvre dans mon log Club Log.</p><p class="en">Enter your callsign to search my Club Log log.</p>
+<input type="hidden" name="log" value="F4MAK">
+<div class="row"><label for="call" class="fr">Indicatif</label><label for="call" class="en">Callsign</label>
+<input id="call" name="call" required maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="F4XYZ">
+<button type="submit"><span class="fr">Chercher</span><span class="en">Search</span> ↗</button></div>
+</form>
 </section></div>
 <section class="station" id="station">
 <img src="Station_4_ecrans.jpg" width="1200" height="900" loading="lazy" alt="La station F4MAK à Corrobert : le transceiver Yaesu FT-991A et quatre écrans" data-alt-fr="La station F4MAK à Corrobert : le transceiver Yaesu FT-991A et quatre écrans" data-alt-en="The F4MAK station in Corrobert: Yaesu FT-991A transceiver and four screens">
@@ -81,6 +94,7 @@ for (const code of ['..-.','....-','--','.-','-.-']) {
 }
 // Le changement de langue se fait sur place, sans recharger la page.
 const buttons = document.querySelectorAll('.languages button');
+document.querySelector('.logsearch').addEventListener('submit', e => { const c = e.target.call; c.value = c.value.trim().toUpperCase(); });
 for (const button of buttons) {
   button.addEventListener('click', () => {
     document.documentElement.lang = button.lang;
