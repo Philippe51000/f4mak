@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>F4MAK · Philippe à Corrobert — Station radioamateur</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="logo-f4mak.png">
 <meta name="description" content="Station radioamateur F4MAK à Corrobert, dans la Marne. Équipement HF, VHF et UHF, carnet de trafic et confirmations QSL via LoTW.">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#122f38;background:#faf9f4;font:17px/1.6 system-ui,sans-serif}
@@ -34,11 +36,13 @@ footer{border-top:3px solid #deb660}.foot b{color:#ffda8b}
 .logsearch input{font:600 16px monospace;text-transform:uppercase;padding:9px 12px;border:1px solid #126559;border-radius:6px;width:11em;background:white;color:#122f38}
 .logsearch button{border-radius:6px;background:#126559;border-color:#126559;color:white}.logsearch button:hover{background:#0d4a41;color:white}
 html[lang=fr] label.en,html[lang=en] label.fr{display:none}
+.brand img{display:block;width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 2px #deb660}
+@media(max-width:560px){.brand img{width:52px;height:52px}nav .languages{order:1}nav::after{content:"";order:2;width:100%}}
 </style>
 </head>
 <body>
 <header id="top"><div class="wrap">
-<nav><a class="brand" href="#top">F4MAK</a>
+<nav><a class="brand" href="#top"><img src="logo-f4mak.png" width="64" height="64" alt="F4MAK"></a>
 <a href="#log">Log</a>
 <a href="#qsl">QSL</a><a href="#station">Station</a>
 <div class="languages"><button type="button" lang="fr" aria-pressed="true">Français</button><button type="button" lang="en" aria-pressed="false">English</button></div>
