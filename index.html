@@ -1,15 +1,92 @@
 <!doctype html>
-<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>F4MAK · Station radioamateur</title>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F4MAK · Philippe à Corrobert — Station radioamateur</title>
+<meta name="description" content="Station radioamateur F4MAK à Corrobert, dans la Marne. Équipement HF, VHF et UHF, carnet de trafic et confirmations QSL via LoTW.">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#102f36;font:17px/1.5 system-ui}header{background:#07343d;color:white}main,nav,section,footer{width:min(92%,1000px);margin:auto}nav,footer{display:flex;align-items:center;gap:22px;padding:20px 0;font-size:15px}a{color:inherit;text-underline-offset:5px}nav a{text-decoration:none}nav a:first-child,footer b{margin-right:auto}button{background:none;color:white;border:1px solid #85aaa9;border-radius:20px;padding:6px 12px;cursor:pointer}section{position:relative;overflow:hidden;padding:44px 0 64px;border-top:1px solid #396069}h1{font:bold clamp(64px,12vw,129px)/1 Arial;letter-spacing:-.065em;margin:10px 0}small,time{color:#ffb36a;font:bold 14px monospace;letter-spacing:2px}svg{position:absolute;right:0;top:0;width:44%;height:100%}article{background:white;border:1px solid #d5dfdb;border-radius:16px;padding:clamp(16px,4vw,36px);position:relative;margin:-32px 0 30px}h2{font-size:clamp(23px,4vw,32px);line-height:1.2;letter-spacing:-.04em;margin:0 0 10px}p{margin:8px 0 18px}time{color:#9e4b10}footer{border-top:1px solid #b9c9c6}html[lang=fr] .en,html[lang=en] .fr{display:none}@media(max-width:680px){svg{width:34%;top:-20px}nav{gap:12px}section{padding-top:27px}section p{max-width:68%}}
+*{box-sizing:border-box}body{margin:0;color:#122f38;background:#faf9f4;font:17px/1.6 system-ui,sans-serif}
+html[lang=fr] .en,html[lang=en] .fr{display:none}
+header,footer{background:#102e39;color:white}header{border-bottom:4px solid #deb660}
+.wrap{width:min(90%,1200px);margin:auto}nav,.foot,.languages{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav,.foot{padding:20px 0;font-size:15px}nav{border-bottom:1px solid #ffffff35}
+.brand,.foot b{margin-right:auto}.brand{font:bold 23px Arial;letter-spacing:1px}
+a{color:inherit;text-underline-offset:5px}nav a,.action{text-decoration:none}nav a:hover{text-decoration:underline}
+.languages{gap:0}button,.action{font:600 15px system-ui;padding:10px 15px;border:1px solid #ffda8b;background:none;color:white;cursor:pointer}
+button:first-child{border-radius:6px 0 0 6px}button:last-child{border-radius:0 6px 6px 0}
+button[aria-pressed=true],.action{color:#102e39;background:#ffda8b}.action{display:inline-block;border-radius:6px}
+button:hover,.action:hover{background:#fff0c8;color:#102e39}:focus-visible{outline:3px solid #28b6c1;outline-offset:4px}
+.hero,.station,.updates{display:grid;grid-template-columns:1fr 1.24fr;align-items:center;gap:5%;padding:48px 0}
+.hero img,.station img{display:block;width:100%;height:auto;border-radius:12px}
+h1{font:700 clamp(54px,7vw,98px)/1 Arial;letter-spacing:-.045em;margin:12px 0}
+small,time{font:700 13px/1.6 monospace;letter-spacing:2px;color:#ffda8b}time,.station small{color:#765015}
+.morse{display:flex;gap:14px;margin:17px 0 23px;align-items:center}.morse span{display:flex;gap:4px}.morse i{background:#ffca60;border-radius:5px;width:7px;height:7px}.morse .dash{width:21px}
+h2,.place{font:700 clamp(25px,3vw,34px)/1.16 Georgia,serif;color:#126559;margin:8px 0 16px}.place{color:white;font-style:italic;font-weight:400;font-size:25px}p{margin:0 0 15px}p:last-child{margin-bottom:0}
+.updates{align-items:start;border-bottom:1px solid #c0d2ce}.policy{background:#e2f0eb;border-left:4px solid #126559;padding:26px 30px}
+#news{padding:24px 0}.station{grid-template-columns:1.24fr 1fr}.station img{aspect-ratio:4/3;object-fit:contain}
+dl{margin:20px 0 0}dl div{padding:10px 0;border-top:1px solid #ccd9d5;display:grid;grid-template-columns:38% 1fr;gap:6px}dt{font-weight:600}dd{margin:0}
+footer{border-top:3px solid #deb660}.foot b{color:#ffda8b}
+@media(max-width:850px){.hero,.station,.updates{grid-template-columns:1fr;gap:24px;padding:30px 0}.station img{order:2}#news{padding:0}nav,.foot{gap:15px}.hero img{max-width:620px}.policy{padding:20px}dl div{font-size:15px}.morse{gap:9px}.morse i{width:6px;height:6px}.morse .dash{width:16px}}
+@media(max-width:560px){nav>a:not(.brand){order:3}nav .languages{margin-left:auto}nav{gap:12px 18px}.brand{flex:1}body{font-size:16px}button{padding:9px}.foot b{width:100%}}
 </style>
-<header id="top"><nav><a href="#top"><b>F4MAK</b></a><a href="#news"><span class="fr">Actualités</span><span class="en">News</span></a><button onclick="document.documentElement.lang=document.documentElement.lang=='fr'?'en':'fr'"><span class="fr">EN</span><span class="en">FR</span></button></nav>
-<section><small>FRANCE &nbsp; / &nbsp; CQ 14</small><h1>F4MAK</h1>
-<p class="fr">Bienvenue à la station de Philippe. 73 et à bientôt sur l’air !</p><p class="en">Welcome to Philippe’s amateur radio station. 73 and see you on the air!</p>
-<svg viewBox="0 0 420 300" fill="none" stroke="#77aaa9" aria-hidden="true">
-<g transform="translate(210 104)"><circle r="48"/><circle r="82"/><circle r="120"/><circle r="165"/><circle r="208"/><path d="M-210 0H210M0 -110V180" stroke-dasharray="3 7"/><path d="M-43 168L0 0L43 168M-27 108L16 65H-16L27 108H-27L40 160H-40L27 108" stroke="#fffbea" stroke-width="3"/><circle r="10" fill="#ffab61" stroke="none"/></g></svg></section></header>
-<main><article id="news"><time datetime="2026-12-13">13.12.2026</time>
-<div class="fr"><h2>Des nouvelles de la station</h2><p>Je développe F4MAKLogbook, mon carnet de trafic personnel. Pour les confirmations, je suis sur QRZ, eQSL et LoTW.</p></div>
-<div class="en"><h2>Station news</h2><p>I’m developing my own logging software, F4MAKLogbook. I use QRZ, eQSL and LoTW for confirmations.</p></div></article></main>
-<footer><b>73 de F4MAK</b><a href="https://www.qrz.com/db/F4MAK">QRZ ↗</a><a href="#top"><span class="fr">Haut</span><span class="en">Top</span> ↑</a></footer></html>
+</head>
+<body>
+<header id="top"><div class="wrap">
+<nav><a class="brand" href="#top">F4MAK</a>
+<a href="#news"><span class="fr">Actualités</span><span class="en">News</span></a>
+<a href="#qsl">QSL</a><a href="#station">Station</a>
+<div class="languages"><button type="button" lang="fr" aria-pressed="true">Français</button><button type="button" lang="en" aria-pressed="false">English</button></div>
+</nav>
+<div class="hero"><div>
+<small>FRANCE &nbsp; / &nbsp; MARNE 51 &nbsp; / &nbsp; CQ 14</small>
+<h1>F4MAK</h1>
+<div class="morse" aria-hidden="true"></div>
+<div class="fr"><p class="place">Philippe à Corrobert, en Champagne</p><p>Bienvenue à ma station ! Radioamateur depuis janvier 2025, je partage mon temps entre les essais d’antennes, les contacts sur l’air et l’informatique.</p></div>
+<div class="en"><p class="place">Philippe in Corrobert, Champagne</p><p>Welcome to my station! I earned my amateur radio licence in January 2025. I enjoy testing antennas, meeting other operators on the air and working on computer projects.</p></div>
+</div><img src="Portrait_F4MAK_2026.jpg" width="1200" height="675" alt="Philippe, F4MAK"></div></div></header>
+<main class="wrap"><div class="updates">
+<article id="news"><time datetime="2026-12-13">13.12.2026</time>
+<div class="fr"><h2>Des nouvelles de la station</h2><p>Je développe mon propre carnet de trafic, <strong>F4MAK Log</strong>. J’y enregistre mes contacts et je ne mets plus à jour le carnet de trafic de QRZ.</p></div>
+<div class="en"><h2>Station news</h2><p>I’m developing my own logging software, <strong>F4MAK Log</strong>. I use it to record my contacts and no longer update my QRZ Logbook.</p></div>
+</article>
+<section id="qsl" class="policy">
+<div class="fr"><h2>Confirmation des QSO</h2><p>Je confirme mes contacts <strong>uniquement via Logbook of The World (LoTW)</strong>.</p><p>Après confirmation sur LoTW, tu peux me demander une carte QSL papier via le <a href="https://web.r-e-f.org/service-qsl/" target="_blank" rel="noopener noreferrer">bureau du REF</a> ou une carte numérique par e-mail.</p></div>
+<div class="en"><h2>QSL policy</h2><p>I confirm contacts <strong>exclusively through Logbook of The World (LoTW)</strong>.</p><p>Once our QSO is confirmed on LoTW, you can request a paper QSL card via the <a href="https://web.r-e-f.org/service-qsl/" target="_blank" rel="noopener noreferrer">REF QSL Bureau</a> or a digital card by email.</p></div>
+<p style="margin-top:20px"><a class="action" href="https://lotw.arrl.org/lotwuser/" target="_blank" rel="noopener noreferrer"><span class="fr">Accéder à LoTW</span><span class="en">Open LoTW</span> ↗</a></p>
+</section></div>
+<section class="station" id="station">
+<img src="Station_4_ecrans.jpg" width="1200" height="900" loading="lazy" alt="Station F4MAK, Corrobert">
+<div><small>HF · VHF · UHF</small><h2 class="fr">Ma station</h2><h2 class="en">My station</h2>
+<dl>
+<div><dt><span class="fr">Émetteur-récepteur</span><span class="en">Transceiver</span></dt><dd>Yaesu FT-991A</dd></div>
+<div><dt>Audio</dt><dd>Yaesu M-1 · Yaesu SP-30</dd></div>
+<div><dt><span class="fr">Coupleur</span><span class="en">Antenna tuner</span></dt><dd>MFJ-993B</dd></div>
+<div><dt><span class="fr">Alimentation</span><span class="en">Power supply</span></dt><dd>Jetfon PC-35 SW · 35 A</dd></div>
+<div><dt>HF</dt><dd class="fr">Boucle de 40 m · balun hybride 4:1</dd><dd class="en">40 m loop · 4:1 hybrid balun</dd></div>
+<div><dt>VHF / UHF</dt><dd>Diamond X510N</dd></div>
+<div><dt>144 MHz</dt><dd class="fr">Yagi 4 éléments · 1,20 m · 9,1 dBi</dd><dd class="en">4-element Yagi · 1.20 m · 9.1 dBi</dd></div>
+</dl></div></section></main>
+<footer><div class="wrap foot"><b>73 de Philippe, F4MAK</b><a href="https://www.qrz.com/db/F4MAK" target="_blank" rel="noopener noreferrer">QRZ ↗</a><a href="#top"><span class="fr">Haut</span><span class="en">Top</span> ↑</a></div></footer>
+<script>
+// Chaque groupe de points et de traits représente une lettre ou un chiffre de F4MAK.
+for (const code of ['..-.','....-','--','.-','-.-']) {
+  const group = document.createElement('span');
+  for (const signal of code) {
+    const mark = document.createElement('i');
+    if (signal === '-') mark.className = 'dash';
+    group.append(mark);
+  }
+  document.querySelector('.morse').append(group);
+}
+// Le changement de langue se fait sur place, sans recharger la page.
+const buttons = document.querySelectorAll('.languages button');
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    document.documentElement.lang = button.lang;
+    document.title = button.lang === 'fr' ? 'F4MAK · Philippe à Corrobert — Station radioamateur' : 'F4MAK · Philippe in Corrobert — Amateur radio station';
+    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+  });
+}
+</script>
+</body></html>
