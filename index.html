@@ -44,11 +44,11 @@ footer{border-top:3px solid #deb660}.foot b{color:#ffda8b}
 <div class="morse" aria-hidden="true"></div>
 <div class="fr"><p class="place">Philippe à Corrobert, en Champagne</p><p>Bienvenue à ma station ! Radioamateur depuis janvier 2025, je partage mon temps entre les essais d’antennes, les contacts sur l’air et l’informatique.</p></div>
 <div class="en"><p class="place">Philippe in Corrobert, Champagne</p><p>Welcome to my station! I earned my amateur radio licence in January 2025. I enjoy testing antennas, meeting other operators on the air and working on computer projects.</p></div>
-</div><img src="Portrait_F4MAK_2026.jpg" width="1200" height="675" alt="Philippe, F4MAK"></div></div></header>
+</div><img src="Portrait_F4MAK_2026.jpg" width="1200" height="675" alt="Portrait de Philippe, F4MAK" data-alt-fr="Portrait de Philippe, F4MAK" data-alt-en="Portrait of Philippe, F4MAK"></div></div></header>
 <main class="wrap"><div class="updates">
 <article id="news"><time datetime="2026-12-13">13.12.2026</time>
-<div class="fr"><h2>Des nouvelles de la station</h2><p>Je développe mon propre carnet de trafic, <strong>F4MAK Log</strong>. J’y enregistre mes contacts et je ne mets plus à jour le carnet de trafic de QRZ.</p></div>
-<div class="en"><h2>Station news</h2><p>I’m developing my own logging software, <strong>F4MAK Log</strong>. I use it to record my contacts and no longer update my QRZ Logbook.</p></div>
+<div class="fr"><h2>Des nouvelles de la station</h2><p>Je développe mon propre carnet de trafic, <strong>F4makLog</strong>. J’y enregistre mes contacts et je ne mets plus à jour le carnet de trafic de QRZ.</p></div>
+<div class="en"><h2>Station news</h2><p>I’m developing my own logging software, <strong>F4makLog</strong>. I use it to record my contacts and no longer update my QRZ Logbook.</p></div>
 </article>
 <section id="qsl" class="policy">
 <div class="fr"><h2>Confirmation des QSO</h2><p>Je confirme mes contacts <strong>uniquement via Logbook of The World (LoTW)</strong>.</p><p>Après confirmation sur LoTW, tu peux me demander une carte QSL papier via le <a href="https://web.r-e-f.org/service-qsl/" target="_blank" rel="noopener noreferrer">bureau du REF</a> ou une carte numérique par e-mail.</p></div>
@@ -56,7 +56,7 @@ footer{border-top:3px solid #deb660}.foot b{color:#ffda8b}
 <p style="margin-top:20px"><a class="action" href="https://lotw.arrl.org/lotwuser/" target="_blank" rel="noopener noreferrer"><span class="fr">Accéder à LoTW</span><span class="en">Open LoTW</span> ↗</a></p>
 </section></div>
 <section class="station" id="station">
-<img src="Station_4_ecrans.jpg" width="1200" height="900" loading="lazy" alt="Station F4MAK, Corrobert">
+<img src="Station_4_ecrans.jpg" width="1200" height="900" loading="lazy" alt="La station F4MAK à Corrobert : le transceiver Yaesu FT-991A et quatre écrans" data-alt-fr="La station F4MAK à Corrobert : le transceiver Yaesu FT-991A et quatre écrans" data-alt-en="The F4MAK station in Corrobert: Yaesu FT-991A transceiver and four screens">
 <div><small>HF · VHF · UHF</small><h2 class="fr">Ma station</h2><h2 class="en">My station</h2>
 <dl>
 <div><dt><span class="fr">Émetteur-récepteur</span><span class="en">Transceiver</span></dt><dd>Yaesu FT-991A</dd></div>
@@ -86,6 +86,7 @@ for (const button of buttons) {
     document.documentElement.lang = button.lang;
     document.title = button.lang === 'fr' ? 'F4MAK · Philippe à Corrobert — Station radioamateur' : 'F4MAK · Philippe in Corrobert — Amateur radio station';
     for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    for (const img of document.querySelectorAll('img[data-alt-fr]')) img.alt = img.dataset['alt' + (button.lang === 'fr' ? 'Fr' : 'En')];
   });
 }
 </script>
