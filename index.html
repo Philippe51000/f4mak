@@ -61,6 +61,16 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 @media(max-width:480px){.radio-badge img{width:84px;height:84px}.radio-links h3{font-size:12px;letter-spacing:.5px}.radio-links a{font-size:14px;overflow-wrap:anywhere}.radio-base .foot b{width:auto}.radio-base .credit{order:3;width:100%}}
 @media(max-width:350px){.radio-links{grid-template-columns:1fr}}
 @media(max-width:560px){.languages button{padding:9px 6px;font-size:14px}.languages{gap:0}}
+
+/* Informations de la station */
+.onair{border:1px solid #bfd4ce;border-radius:12px;background:white;overflow:hidden;margin-top:30px}
+.radio-status{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;color:#294654;background:#e6eeef;padding:8px 12px}
+.radio-status i{width:10px;height:10px;border-radius:50%;background:#687c86}
+.radio-status.live{color:#064d37;background:#d5f4e3}.radio-status.live i{background:#008654;box-shadow:0 0 0 4px #00865422}
+.readings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;padding:18px 0}
+.readings>div+div{border-left:1px solid #d5e0dc}.metric-label{color:#35615c;font:600 15px/1.6 system-ui}.metric-label img{vertical-align:middle}
+.readings strong,.readings time{display:block;color:#102e39;font:700 clamp(20px,3vw,30px)/1.4 ui-monospace,monospace;letter-spacing:0;font-variant-numeric:tabular-nums}
+@media(max-width:680px){.readings{grid-template-columns:1fr 1fr;row-gap:16px}.readings>div:nth-child(3){border:0}.metric-label{font-size:14px}.onair{margin-top:20px}}
 </style>
 </head>
 <body>
@@ -77,7 +87,16 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 <div class="fr"><p class="place">Philippe à Corrobert, en Champagne</p><p>Bienvenue à ma station ! Radioamateur depuis janvier 2025, je partage mon temps entre les essais d’antennes, les contacts sur l’air et l’informatique.</p></div>
 <div class="en"><p class="place">Philippe in Corrobert, Champagne</p><p>Welcome to my station! I earned my amateur radio licence in January 2025. I enjoy testing antennas, meeting other operators on the air and working on computer projects.</p></div>
 </div><img src="Portrait_F4MAK_2026.jpg" width="1200" height="675" alt="Portrait de Philippe, F4MAK" data-alt-fr="Portrait de Philippe, F4MAK" data-alt-en="Portrait of Philippe, F4MAK"></div></div></header>
-<main class="wrap"><div class="updates">
+<main class="wrap">
+<section class="onair" aria-label="F4MAK">
+<div class="radio-status" id="radio-state" data-activity="inactive"><i aria-hidden="true"></i><strong id="radio-label"><span class="fr">Station inactive</span><span class="en">Off air</span></strong></div>
+<div class="readings">
+<div><div class="metric-label"><span class="fr">Heure UTC</span><span class="en">UTC time</span></div><time id="utc-clock">--:--:--</time></div>
+<div><div class="metric-label"><img src="https://flagcdn.com/w40/fr.png" width="19" alt=""> <span class="fr">Heure locale</span><span class="en">Paris time</span></div><time id="paris-clock">--:--:--</time></div>
+<div><div class="metric-label">Locator</div><strong>JN18tv</strong></div>
+<div><div class="metric-label"><span class="fr">Zone CQ</span><span class="en">CQ zone</span></div><strong>14</strong></div>
+</div></section>
+<div class="updates">
 <form id="log" class="logsearch" action="https://clublog.org/logsearch.php" method="get" target="_blank">
 <h2><span class="fr">Cherche ton QSO</span><span class="en">Find our QSO</span></h2>
 <p class="fr">Tape ton indicatif : la recherche s’ouvre dans mon log Club Log.</p><p class="en">Enter your callsign to search my Club Log log.</p>
@@ -167,5 +186,34 @@ for (const button of buttons) {
     for (const img of document.querySelectorAll('img[data-alt-fr]')) img.alt = img.dataset['alt' + (button.lang === 'fr' ? 'Fr' : 'En')];
   });
 }
+
+// Les deux horloges utilisent le même instant. Paris suit automatiquement l'heure d'été et d'hiver.
+function stationClock(timeZone) {
+  return new Intl.DateTimeFormat('fr-FR', { timeZone, hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23' });
+}
+const utcClock = stationClock('UTC');
+const parisClock = stationClock('Europe/Paris');
+function refreshClocks() {
+  const now = new Date();
+  document.getElementById('utc-clock').textContent = utcClock.format(now);
+  document.getElementById('paris-clock').textContent = parisClock.format(now);
+}
+refreshClocks();
+setInterval(refreshClocks, 1000);
+document.addEventListener('visibilitychange', refreshClocks);
+
+// État déclaré par l'opérateur. Une date de fin passée remet la station au repos.
+const stateBar = document.getElementById('radio-state');
+function refreshRadio() {
+  const setting = stateBar.dataset.activity;
+  const active = setting === 'active' || Date.parse(setting) > Date.now();
+  if (stateBar.classList.contains('live') === active) return;
+  stateBar.classList.toggle('live', active);
+  document.querySelector('#radio-label .fr').textContent = active ? 'Station active' : 'Station inactive';
+  document.querySelector('#radio-label .en').textContent = active ? 'On air' : 'Off air';
+}
+refreshRadio();
+setInterval(refreshRadio, 1000);
+document.addEventListener('visibilitychange', refreshRadio);
 </script>
 </body></html>
