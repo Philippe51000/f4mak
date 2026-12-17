@@ -142,7 +142,7 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 <input type="hidden" name="subject" value="F4MAK — Contact radio">
 <input type="checkbox" name="botcheck" tabindex="-1" hidden style="display:none" autocomplete="off" aria-hidden="true">
 <label><span class="fr">Prénom ou indicatif</span><span class="en">First name or callsign</span>
-<input name="Prénom ou indicatif" required maxlength="70" pattern=".*\S.*"></label>
+<input name="Nom ou indicatif" required maxlength="70" pattern=".*\S.*"></label>
 <label><span class="fr">Adresse e-mail de réponse</span><span class="en">Reply email address</span>
 <input name="email" required type="email" autocomplete="email" maxlength="254"></label>
 <label><span class="fr">Objet</span><span class="en">Subject</span>
@@ -284,7 +284,7 @@ contact.addEventListener('submit',async event=>{
   try {
     const response = await fetch(contact.action,{method:'POST',headers:{Accept:'application/json'},body:data,signal:controller.signal});
     if (!response.ok || !(await response.json()).success) throw new Error();
-    if (['Prénom ou indicatif','email','objet','message'].every(key=>data.get(key)===contact.elements.namedItem(key).value)) contact.reset();
+    if (['Nom ou indicatif','email','objet','message'].every(key=>data.get(key)===contact.elements.namedItem(key).value)) contact.reset();
     notifySender('Merci ! Ton message a été transmis au service d’envoi.','Thank you! Your message has been submitted.');
   } catch {
     notifySender('Envoi non confirmé. Ton texte est conservé. Réessaie dans quelques instants.','Delivery not confirmed. Your text is still here. Please try again later.');
