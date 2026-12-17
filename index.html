@@ -64,9 +64,16 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 
 /* Informations de la station */
 .onair{border:1px solid #bfd4ce;border-radius:12px;background:white;overflow:hidden;margin-top:30px}
-.radio-status{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;color:#294654;background:#e6eeef;padding:8px 12px}
-.radio-status i{width:10px;height:10px;border-radius:50%;background:#687c86}
-.radio-status.live{color:#064d37;background:#d5f4e3}.radio-status.live i{background:#008654;box-shadow:0 0 0 4px #00865422}
+ .radio-status{background:linear-gradient(110deg,#102e39,#10544f);color:white;text-align:center;padding:17px 10px;border-top:2px solid #deb660;overflow-wrap:anywhere}
+#radio-label{font:750 17px/1.5 system-ui;letter-spacing:.04em}
+#radio-label:before{content:"";display:inline-block;width:11px;height:11px;background:currentColor;color:#e5ecee;border-radius:50%;margin-right:12px}
+[data-state=on] #radio-label:before{color:#56edac;animation:radioPulse 2.4s infinite}
+[data-state=ecoute] #radio-label:before{color:#ffad53;animation:radioPulse 3.8s infinite}
+[data-state=off] #radio-label:before{color:#ff736e}
+@keyframes radioPulse{from{box-shadow:0 0 0 0 currentColor}70%,to{box-shadow:0 0 0 8px transparent}}
+@media(prefers-reduced-motion:reduce){.radio-status #radio-label:before{animation:none}}
+#radio-freq{color:#ffda8b;font:700 19px/1.7 ui-monospace,monospace}
+#radio-times{color:#d5ebe7;font:14px/1.6 system-ui}
 .readings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;padding:18px 0}
 .readings>div+div{border-left:1px solid #d5e0dc}.metric-label{color:#35615c;font:600 15px/1.6 system-ui}.metric-label img{vertical-align:middle}
 .readings strong,.readings time{display:block;color:#102e39;font:700 clamp(20px,3vw,30px)/1.4 ui-monospace,monospace;letter-spacing:0;font-variant-numeric:tabular-nums}
@@ -97,12 +104,16 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 </div><img src="Portrait_F4MAK_2026.jpg" width="1200" height="675" alt="Portrait de Philippe, F4MAK" data-alt-fr="Portrait de Philippe, F4MAK" data-alt-en="Portrait of Philippe, F4MAK"></div></div></header>
 <main class="wrap">
 <section class="onair" aria-label="F4MAK">
-<div class="radio-status" id="radio-state" data-activity="inactive"><i aria-hidden="true"></i><strong id="radio-label"><span class="fr">Station inactive</span><span class="en">Off air</span></strong></div>
 <div class="readings">
 <div><div class="metric-label"><span class="fr">Heure UTC</span><span class="en">UTC time</span></div><time id="utc-clock">--:--:--</time></div>
 <div><div class="metric-label"><img src="https://flagcdn.com/w40/fr.png" width="19" alt=""> <span class="fr">Heure locale</span><span class="en">Paris time</span></div><time id="paris-clock">--:--:--</time></div>
 <div><div class="metric-label">Locator</div><strong>JN18tv</strong></div>
 <div><div class="metric-label"><span class="fr">Zone CQ</span><span class="en">CQ zone</span></div><strong>14</strong></div>
+</div>
+<div class="radio-status" id="radio-state">
+<strong id="radio-label" role="status">F4MAK — <span class="fr">Connexion…</span><span class="en">Connecting…</span></strong>
+<div id="radio-freq"></div>
+<div id="radio-times"><span class="fr"></span><span class="en"></span></div>
 </div></section>
 <div class="updates">
 <form id="log" class="logsearch" action="https://clublog.org/logsearch.php" method="get" target="_blank">
@@ -240,19 +251,52 @@ refreshClocks();
 setInterval(refreshClocks, 1000);
 document.addEventListener('visibilitychange', refreshClocks);
 
-// État déclaré par l'opérateur. Une date de fin passée remet la station au repos.
-const stateBar = document.getElementById('radio-state');
-function refreshRadio() {
-  const setting = stateBar.dataset.activity;
-  const active = setting === 'active' || Date.parse(setting) > Date.now();
-  if (stateBar.classList.contains('live') === active) return;
-  stateBar.classList.toggle('live', active);
-  document.querySelector('#radio-label .fr').textContent = active ? 'Station active' : 'Station inactive';
-  document.querySelector('#radio-label .en').textContent = active ? 'On air' : 'Off air';
+// Lecture seule. Le serveur décide quand la station passe hors ligne.
+const radioBar = document.getElementById('radio-state');
+function radioTime(value) {
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? new Date(ms).toISOString().slice(11,16)+' UTC' : '';
+}
+function showRadio(data={}) {
+  const labels = new Map([['on',['EN ÉMISSION','ON AIR']],['ecoute',['EN ÉCOUTE','LISTENING']],['off',['HORS LIGNE','OFF AIR']]]);
+  const state = data?.indicatif==='F4MAK' && labels.has(data.etat) ? data.etat : 'error';
+  const names = labels.get(state) || ['Statut indisponible','Status unavailable'];
+  const active = state==='on' || state==='ecoute';
+  // Effacer aussi les anciens détails en cas de panne ou de donnée manquante.
+  const freq = document.getElementById('radio-freq');
+  freq.textContent = '';
+  if (active && Number(data.freq_mhz)>0 && Number.isFinite(Number(data.freq_mhz)) &&
+      typeof data.bande==='string' && data.bande.trim() && typeof data.mode==='string' && data.mode.trim()) {
+    freq.textContent = [Number(data.freq_mhz).toFixed(3)+' MHz',data.bande.trim().replace(/(\d)\s*m$/i,'$1 m'),data.mode.trim()].join(' • ');
+  }
+  const start = active && radioTime(data.depuis), update = active && radioTime(data.maj);
+  for (const [i,lang] of ['fr','en'].entries()) {
+    if (radioBar.dataset.state!==state) radioBar.querySelector('#radio-label .'+lang).textContent=names[i];
+    radioBar.querySelector('#radio-times .'+lang).textContent=[
+      start && (i?'Since ':'Depuis ')+start, update && (i?'Updated ':'Mise à jour ')+update
+    ].filter(Boolean).join(' · ');
+  }
+  radioBar.dataset.state=state;
+}
+// Une seule requête à la fois, avec une limite de dix secondes.
+let radioBusy=false;
+async function refreshRadio() {
+  if (radioBusy) return;
+  radioBusy=true;
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),10000);
+  try {
+    const response=await fetch('https://philippe-serveur.tail6a5d37.ts.net:8443/public/statut',{
+      cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal
+    });
+    if (!response.ok) throw new Error('HTTP '+response.status);
+    showRadio(await response.json());
+  } catch { showRadio(); }
+  finally { clearTimeout(timer); radioBusy=false; }
 }
 refreshRadio();
-setInterval(refreshRadio, 1000);
-document.addEventListener('visibilitychange', refreshRadio);
+setInterval(refreshRadio,30000);
+document.addEventListener('visibilitychange',()=>{if (!document.hidden) refreshRadio();});
 
 // Le service connaît l'adresse destinataire. Seul l'identifiant public figure ici.
 const contact = document.getElementById('contact-form');
