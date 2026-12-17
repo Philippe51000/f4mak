@@ -75,7 +75,7 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 #contact small{color:#765015}
 #contact form{min-width:0;background:#e2f0eb;border-left:4px solid #126559;padding:clamp(16px,3vw,32px);display:grid;gap:16px}
 #contact label{display:block;font-weight:600;min-width:0}
-#contact input,#contact textarea{width:100%;display:block;padding:10px 12px;border:1px solid #72958e;border-radius:6px;color:#102e39;background:white;margin-top:5px;font:16px/1.5 system-ui;resize:vertical}
+#contact label{min-width:0}#contact input,#contact select,#contact textarea{width:100%;display:block;padding:10px 12px;border:1px solid #72958e;border-radius:6px;color:#102e39;background:white;margin-top:5px;font:16px/1.5 system-ui;resize:vertical}
 #contact .note{font-size:15px;color:#365753;margin:0}
 #contact button{background:#126559;color:white;border:0;border-radius:6px;padding:13px 18px}
 #contact button:hover{background:#0b453e}
@@ -142,9 +142,18 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 <input type="hidden" name="subject" value="F4MAK — Contact radio">
 <input type="checkbox" name="botcheck" tabindex="-1" hidden style="display:none" autocomplete="off" aria-hidden="true">
 <label><span class="fr">Prénom ou indicatif</span><span class="en">First name or callsign</span>
-<input name="name" required maxlength="70" pattern=".*\S.*"></label>
+<input name="Prénom ou indicatif" required maxlength="70" pattern=".*\S.*"></label>
 <label><span class="fr">Adresse e-mail de réponse</span><span class="en">Reply email address</span>
 <input name="email" required type="email" autocomplete="email" maxlength="254"></label>
+<label><span class="fr">Objet</span><span class="en">Subject</span>
+<select name="objet" required>
+<option value="" data-fr="Choisir un objet" data-en="Choose a subject">Choisir un objet</option>
+<option value="Demande de carte QSL" data-fr="Demande de carte QSL" data-en="QSL card request">Demande de carte QSL</option>
+<option value="Confirmation de QSO" data-fr="Confirmation de QSO" data-en="QSO confirmation">Confirmation de QSO</option>
+<option value="Question technique" data-fr="Question technique" data-en="Technical question">Question technique</option>
+<option value="Radioamateurisme" data-fr="Radioamateurisme" data-en="Amateur radio">Radioamateurisme</option>
+<option value="Autre demande" data-fr="Autre demande" data-en="Other enquiry">Autre demande</option>
+</select></label>
 <label>Message<textarea rows="5" name="message" required maxlength="2000"></textarea></label>
 <div><button type="submit"><span class="fr">Envoyer le message</span><span class="en">Send message</span></button></div>
 <div role="status" aria-live="polite" id="send-result"></div>
@@ -209,6 +218,7 @@ document.querySelector('.logsearch').addEventListener('submit', e => { const c =
 for (const button of buttons) {
   button.addEventListener('click', () => {
     document.documentElement.lang = button.lang;
+    for (const option of document.querySelectorAll('#contact select option')) option.textContent = option.dataset[button.lang];
     document.title = button.lang === 'fr' ? 'F4MAK · Philippe à Corrobert — Station radioamateur' : 'F4MAK · Philippe in Corrobert — Amateur radio station';
     for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
     for (const img of document.querySelectorAll('img[data-alt-fr]')) img.alt = img.dataset['alt' + (button.lang === 'fr' ? 'Fr' : 'En')];
@@ -261,6 +271,7 @@ contact.addEventListener('submit',async event=>{
   event.preventDefault();
   if (send.disabled) return;
   const data = new FormData(contact);
+  data.set('subject', 'F4MAK – ' + data.get('objet'));
   if (data.has('botcheck')) return;
   if (!data.get('message').trim()) {
     notifySender('Écris ton message avant de l’envoyer.','Please enter your message.');
@@ -273,7 +284,7 @@ contact.addEventListener('submit',async event=>{
   try {
     const response = await fetch(contact.action,{method:'POST',headers:{Accept:'application/json'},body:data,signal:controller.signal});
     if (!response.ok || !(await response.json()).success) throw new Error();
-    if (['name','email','message'].every(key=>data.get(key)===contact.elements.namedItem(key).value)) contact.reset();
+    if (['Prénom ou indicatif','email','objet','message'].every(key=>data.get(key)===contact.elements.namedItem(key).value)) contact.reset();
     notifySender('Merci ! Ton message a été transmis au service d’envoi.','Thank you! Your message has been submitted.');
   } catch {
     notifySender('Envoi non confirmé. Ton texte est conservé. Réessaie dans quelques instants.','Delivery not confirmed. Your text is still here. Please try again later.');
