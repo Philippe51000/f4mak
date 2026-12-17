@@ -281,7 +281,7 @@ function showRadio(data={}) {
 // Une seule requête à la fois, avec une limite de dix secondes.
 let radioBusy=false;
 async function refreshRadio() {
-  if (radioBusy) return;
+  if (radioBusy || document.hidden) return;
   radioBusy=true;
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),10000);
@@ -295,7 +295,7 @@ async function refreshRadio() {
   finally { clearTimeout(timer); radioBusy=false; }
 }
 refreshRadio();
-setInterval(refreshRadio,30000);
+setInterval(refreshRadio,2000);
 document.addEventListener('visibilitychange',()=>{if (!document.hidden) refreshRadio();});
 
 // Le service connaît l'adresse destinataire. Seul l'identifiant public figure ici.
