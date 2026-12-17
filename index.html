@@ -38,6 +38,28 @@ footer{border-top:3px solid #deb660}.foot b{color:#ffda8b}
 html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 .brand img{display:block;width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 2px #deb660}
 @media(max-width:560px){.brand img{width:52px;height:52px}nav .languages{order:1}nav::after{content:"";order:2;width:100%}}
+
+/* Pied de page radioamateur */
+.radio-base{padding:36px 0 0}
+.radio-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.radio-base a{text-decoration:none}
+.radio-base a:hover,.radio-base a:focus-visible{color:#ffda8b;text-decoration:underline}
+.radio-badge{text-align:center;display:flex;flex-direction:column;align-items:center}
+.radio-badge img{display:block;width:104px;height:104px;object-fit:contain;background:white;border-radius:50%;padding:5px;box-shadow:0 0 0 2px #deb660;transition:box-shadow .2s}
+.radio-badge:first-child img{background:#080808;padding:0}
+.radio-badge:hover img,.radio-badge:focus-visible img{box-shadow:0 0 0 2px #ffda8b,0 0 23px #ffca6066}
+.radio-badge strong{font-size:18px;margin:12px 0 0;letter-spacing:1px}
+.radio-badge span{font-size:14px;color:#cbdedc}
+.radio-links{margin:34px 0 28px}
+.radio-links h3{margin:0 0 10px;border-bottom:1px solid #bca26b;padding-bottom:9px;color:#ffda8b;font:700 14px/1.5 system-ui;text-transform:uppercase;letter-spacing:1.3px}
+.radio-links ul{list-style:none;padding:0;margin:0}
+.radio-links a{display:block;font-size:15px;line-height:1.4;padding:6px 0 6px 15px;position:relative}
+.radio-links a:before{content:"›";color:#ffda8b;position:absolute;left:0;font-weight:bold}
+.radio-base .foot{border-top:1px solid #ffffff40;justify-content:space-between}
+.radio-base .foot span{color:#d1dfdf}
+@media(max-width:850px){.radio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.radio-links a{padding-block:10px}.radio-base .foot{gap:12px}}
+@media(max-width:480px){.radio-badge img{width:84px;height:84px}.radio-links h3{font-size:12px;letter-spacing:.5px}.radio-links a{font-size:14px;overflow-wrap:anywhere}.radio-base .foot b{width:auto}.radio-base .credit{order:3;width:100%}}
+@media(max-width:350px){.radio-links{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -80,7 +102,48 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 <div><dt>VHF / UHF</dt><dd>Diamond X510N</dd></div>
 <div><dt>144 MHz</dt><dd class="fr">Yagi 4 éléments · 1,20 m · 9,1 dBi</dd><dd class="en">4-element Yagi · 1.20 m · 9.1 dBi</dd></div>
 </dl></div></section></main>
-<footer><div class="wrap foot"><b>73 de Philippe, F4MAK</b><a href="https://www.qrz.com/db/F4MAK" target="_blank" rel="noopener noreferrer">QRZ ↗</a><a href="#top"><span class="fr">Haut</span><span class="en">Top</span> ↑</a></div></footer>
+<footer><div class="wrap radio-base">
+<div class="radio-grid">
+<a href="https://www.qrz.com/db/F4MAK" target="_blank" rel="noopener noreferrer" class="radio-badge"><img src="logo-f4mak.png" width="104" height="104" alt=""><strong>F4MAK</strong><span class="fr">Ma fiche QRZ</span><span class="en">My QRZ profile</span></a>
+<a href="https://ref-51.fr/index.html#" target="_blank" rel="noopener noreferrer" class="radio-badge"><img src="https://ref-51.fr/ref-construction/img/logo-ref-51.webp" width="104" height="104" alt=""><strong>REF 51</strong><span class="fr">Section de la Marne</span><span class="en">Marne branch</span></a>
+<a href="http://f8kho.free.fr/#" target="_blank" rel="noopener noreferrer" class="radio-badge"><img src="https://cdn-bio.qrz.com/k/f4mak/F8KHO_Fagnieres.png" width="104" height="104" alt=""><strong>F8KHO</strong><span class="fr">Radio-club de Fagnières</span><span class="en">Fagnières Radio Club</span></a>
+<a href="https://ref-51.fr/index.html#" target="_blank" rel="noopener noreferrer" class="radio-badge"><img src="https://ref-51.fr/ref-construction/img/logo-adrasec-51.webp" width="104" height="104" alt=""><strong>ADRASEC 51</strong><span class="fr">Sécurité civile</span><span class="en">Civil protection</span></a>
+</div>
+<div class="radio-grid radio-links">
+<div><h3><span class="fr">Sites officiels</span><span class="en">Official sites</span></h3><ul>
+<li><a href="https://www.r-e-f.org/" target="_blank" rel="noopener noreferrer"><span class="fr">REF · Réseau des Émetteurs Français</span><span class="en">REF · French amateur radio society</span></a></li>
+<li><a href="https://www.anfr.fr/" target="_blank" rel="noopener noreferrer"><span class="fr">ANFR · Fréquences</span><span class="en">ANFR · Frequencies</span></a></li>
+<li><a href="https://www.iaru.org/" target="_blank" rel="noopener noreferrer">IARU</a></li>
+<li><a href="https://www.itu.int/" target="_blank" rel="noopener noreferrer"><span class="fr">UIT</span><span class="en">ITU</span></a></li>
+<li><a href="https://cept.org/" target="_blank" rel="noopener noreferrer">CEPT</a></li>
+</ul></div>
+<div><h3><span class="fr">Ressources</span><span class="en">Resources</span></h3><ul>
+<li><a href="https://lotw.arrl.org/lotwuser/" target="_blank" rel="noopener noreferrer">LoTW</a></li>
+<li><a href="https://www.hamqth.com/" target="_blank" rel="noopener noreferrer">HamQTH</a></li>
+<li><a href="https://www.hrdlog.net/" target="_blank" rel="noopener noreferrer">HRDLog</a></li>
+<li><a href="https://clublog.org/" target="_blank" rel="noopener noreferrer">Club Log</a></li>
+<li><a href="https://www.qrz.com/" target="_blank" rel="noopener noreferrer">QRZ.com</a></li>
+<li><a href="https://www.eqsl.cc/" target="_blank" rel="noopener noreferrer">eQSL</a></li>
+</ul></div>
+<div><h3>Propagation &amp; DX</h3><ul>
+<li><a href="https://www.voacap.com/hf/" target="_blank" rel="noopener noreferrer">VOACAP</a></li>
+<li><a href="https://dxheat.com/dxc/" target="_blank" rel="noopener noreferrer">DXHeat</a></li>
+<li><a href="https://www.hamqsl.com/solar.html" target="_blank" rel="noopener noreferrer"><span class="fr">HamQSL · Soleil</span><span class="en">HamQSL · Solar data</span></a></li>
+<li><a href="https://www.dx-world.net/" target="_blank" rel="noopener noreferrer">DX-World</a></li>
+<li><a href="https://www.solarham.com/" target="_blank" rel="noopener noreferrer">SolarHam</a></li>
+<li><a href="https://www.dxmaps.com/spots/mapg.php" target="_blank" rel="noopener noreferrer">DXMaps</a></li>
+</ul></div>
+<div><h3><span class="fr">Outils radio</span><span class="en">Radio tools</span></h3><ul>
+<li><a href="https://www.66pacific.com/calculators/dipole-antenna-length-calculator.aspx" target="_blank" rel="noopener noreferrer"><span class="fr">Calcul de dipôle</span><span class="en">Dipole calculator</span></a></li>
+<li><a href="https://www.qrz.com/gridmapper" target="_blank" rel="noopener noreferrer">QRZ GridMapper</a></li>
+<li><a href="https://skeds.sq3swg.com/tools/locator" target="_blank" rel="noopener noreferrer"><span class="fr">Distance et azimut</span><span class="en">Distance and bearing</span></a></li>
+<li><a href="https://pskreporter.info/pskmap.html" target="_blank" rel="noopener noreferrer">PSK Reporter</a></li>
+<li><a href="http://www.websdr.org/" target="_blank" rel="noopener noreferrer">WebSDR</a></li>
+<li><a href="https://www.reversebeacon.net/" target="_blank" rel="noopener noreferrer">Reverse Beacon Network</a></li>
+</ul></div>
+</div>
+<div class="foot"><b>73 de Philippe, F4MAK</b><div class="credit"><span class="fr">Site réalisé avec passion par Philippe · © 2026 F4MAK</span><span class="en">Made with passion by Philippe · © 2026 F4MAK</span></div><a href="#top"><span class="fr">Haut de page</span><span class="en">Back to top</span> ↑</a></div>
+</div></footer>
 <script>
 // Chaque groupe de points et de traits représente une lettre ou un chiffre de F4MAK.
 for (const code of ['..-.','....-','--','.-','-.-']) {
