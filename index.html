@@ -111,7 +111,7 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 <div><div class="metric-label"><span class="fr">Zone CQ</span><span class="en">CQ zone</span></div><strong>14</strong></div>
 </div>
 <div class="radio-status" id="radio-state">
-<strong id="radio-label" role="status">F4MAK — <span class="fr">Connexion…</span><span class="en">Connecting…</span></strong>
+<strong id="radio-label" role="status">F4MAK — <span class="fr">Lecture du statut…</span><span class="en">Reading status…</span></strong>
 <div id="radio-freq"></div>
 <div id="radio-times"><span class="fr"></span><span class="en"></span></div>
 </div></section>
@@ -280,6 +280,8 @@ function showRadio(data={}) {
 }
 // Une seule requête à la fois, avec une limite de dix secondes.
 let radioBusy=false;
+// Tolérer deux interruptions consécutives avant de retirer le dernier statut.
+let radioEchecs=0;
 async function refreshRadio() {
   if (radioBusy || document.hidden) return;
   radioBusy=true;
@@ -290,8 +292,11 @@ async function refreshRadio() {
       cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal
     });
     if (!response.ok) throw new Error('HTTP '+response.status);
-    showRadio(await response.json());
-  } catch { showRadio(); }
+    const data=await response.json();
+    if (data?.indicatif!=='F4MAK' || !['on','ecoute','off'].includes(data.etat)) throw new Error('Statut invalide');
+    showRadio(data);
+    radioEchecs=0;
+  } catch { if (++radioEchecs>=3) showRadio(); }
   finally { clearTimeout(timer); radioBusy=false; }
 }
 refreshRadio();
