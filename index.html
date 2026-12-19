@@ -148,25 +148,25 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 
 <p class="note"><span class="fr">🔒 Philippe (F4MAK) utilise vos données pour vous répondre et prévenir les abus. Pour exercer vos droits, utilisez ce formulaire. <a href="confidentialite.html">Confidentialité</a></span><span class="en">🔒 Philippe (F4MAK) uses your details to reply and prevent abuse. Use this form to exercise your rights. <a href="confidentialite.html?lang=en">Privacy</a></span></p>
 </div>
-<form id="contact-form" method="post" action="https://api.web3forms.com/submit">
-<input type="hidden" name="access_key" value="3d4f1ca2-53a1-4089-9d24-5b8b2522d851">
-<input type="hidden" name="subject" value="F4MAK — Contact radio">
-<input type="checkbox" name="botcheck" tabindex="-1" hidden style="display:none" autocomplete="off" aria-hidden="true">
-<label><span class="fr">Prénom ou indicatif</span><span class="en">First name or callsign</span>
-<input name="Nom ou indicatif" required maxlength="70" pattern=".*\S.*"></label>
-<label><span class="fr">Adresse e-mail de réponse</span><span class="en">Reply email address</span>
-<input name="email" required type="email" autocomplete="email" maxlength="254"></label>
-<label><span class="fr">Objet</span><span class="en">Subject</span>
-<select name="objet" required>
+<form id="contact-form" method="post" novalidate>
+<noscript>Active JavaScript pour envoyer ton message. Enable JavaScript to send your message.</noscript>
+<label><span class="fr">Prénom</span><span class="en">First name</span><input name="prenom" required maxlength="60" autocomplete="given-name" pattern=".*\S.*"></label>
+<label><span class="fr">Indicatif (facultatif)</span><span class="en">Callsign (optional)</span><input name="indicatif" maxlength="30" autocapitalize="characters" autocomplete="off" pattern="(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]+(/[A-Za-z0-9]+)*" placeholder="F4MAK/P"></label>
+<label><span class="fr">Adresse e-mail de réponse</span><span class="en">Reply email address</span><input name="email" required type="email" autocomplete="email" maxlength="254" pattern="[!-~]+@[!-~]+[.][!-~]+"></label>
+<label><span class="fr">Objet</span><span class="en">Subject</span><select name="objet" required>
 <option value="" data-fr="Choisir un objet" data-en="Choose a subject">Choisir un objet</option>
-<option value="Demande de carte QSL" data-fr="Demande de carte QSL" data-en="QSL card request">Demande de carte QSL</option>
-<option value="Confirmation de QSO" data-fr="Confirmation de QSO" data-en="QSO confirmation">Confirmation de QSO</option>
-<option value="Question technique" data-fr="Question technique" data-en="Technical question">Question technique</option>
-<option value="Radioamateurisme" data-fr="Radioamateurisme" data-en="Amateur radio">Radioamateurisme</option>
-<option value="Autre demande" data-fr="Autre demande" data-en="Other enquiry">Autre demande</option>
+<option value="qso" data-fr="Demande de QSO" data-en="QSO request">Demande de QSO</option>
+<option value="confirmation" data-fr="Confirmation de QSO" data-en="QSO confirmation">Confirmation de QSO</option>
+<option value="qsl" data-fr="Demande de carte QSL" data-en="QSL card request">Demande de carte QSL</option>
+<option value="technique" data-fr="Question technique" data-en="Technical question">Question technique</option>
+<option value="radio" data-fr="Radioamateurisme" data-en="Amateur radio">Radioamateurisme</option>
+<option value="informatique" data-fr="Informatique" data-en="Computing">Informatique</option>
+<option value="site" data-fr="Remarque concernant le site" data-en="Website feedback">Remarque concernant le site</option>
+<option value="autre" data-fr="Autre demande" data-en="Other enquiry">Autre demande</option>
 </select></label>
-<label>Message<textarea rows="5" name="message" required maxlength="2000"></textarea></label>
-<div><button type="submit"><span class="fr">Envoyer le message</span><span class="en">Send message</span></button></div>
+<label>Message<textarea rows="5" name="message" required maxlength="3000"></textarea></label>
+<input name="website" tabindex="-1" hidden style="display:none" autocomplete="off" aria-hidden="true">
+<div><button type="submit" disabled><span class="fr">Envoyer le message</span><span class="en">Send message</span></button></div>
 <div role="status" aria-live="polite" id="send-result"></div>
 </form></section>
 </main>
@@ -303,7 +303,6 @@ refreshRadio();
 setInterval(refreshRadio,2000);
 document.addEventListener('visibilitychange',()=>{if (!document.hidden) refreshRadio();});
 
-// Le service connaît l'adresse destinataire. Seul l'identifiant public figure ici.
 const contact = document.getElementById('contact-form');
 const send = contact.querySelector('button');
 const result = document.getElementById('send-result');
@@ -316,31 +315,39 @@ function notifySender(fr,en) {
     result.append(line);
   }
 }
+const CONTACT_URL='https://philippe-serveur.tail6a5d37.ts.net:8443/public/contact';
+const messages={
+ MESSAGE_SENT:['Merci ! Ton message a été transmis.','Thank you! Your message has been sent.'],
+ INVALID_DATA:['Vérifie les champs du formulaire.','Please check the form fields.'],
+ RATE_LIMIT:['Trop de messages envoyés. Réessaie plus tard.','Too many messages. Please try again later.'],
+ SERVICE_UNAVAILABLE:['Envoi non confirmé. Ton texte est conservé. Réessaie plus tard.','Delivery not confirmed. Your text is still here. Please try again later.']
+};
+// Envoyer uniquement les champs attendus par le serveur.
 contact.addEventListener('submit',async event=>{
-  event.preventDefault();
-  if (send.disabled) return;
-  const data = new FormData(contact);
-  data.set('subject', 'F4MAK – ' + data.get('objet'));
-  if (data.has('botcheck')) return;
-  if (!data.get('message').trim()) {
-    notifySender('Écris ton message avant de l’envoyer.','Please enter your message.');
-    return;
-  }
-  send.disabled = true;
-  notifySender('Envoi en cours…','Sending…');
-  const controller = new AbortController();
-  const timer = setTimeout(()=>controller.abort(),20000);
-  try {
-    const response = await fetch(contact.action,{method:'POST',headers:{Accept:'application/json'},body:data,signal:controller.signal});
-    if (!response.ok || !(await response.json()).success) throw new Error();
-    if (['Nom ou indicatif','email','objet','message'].every(key=>data.get(key)===contact.elements.namedItem(key).value)) contact.reset();
-    notifySender('Merci ! Ton message a été transmis au service d’envoi.','Thank you! Your message has been submitted.');
-  } catch {
-    notifySender('Envoi non confirmé. Ton texte est conservé. Réessaie dans quelques instants.','Delivery not confirmed. Your text is still here. Please try again later.');
-  } finally {
-    clearTimeout(timer);
-    send.disabled = false;
-  }
+ event.preventDefault();
+ if(send.disabled) return;
+ const read=name=>contact.elements.namedItem(name).value;
+ if(!contact.reportValidity()||!read('message').trim()){
+  notifySender(...messages.INVALID_DATA);return;
+ }
+ const keys=['prenom','indicatif','email','objet','message','website'];
+ const initial=Object.fromEntries(keys.map(k=>[k,read(k)]));
+ const data={...initial,prenom:initial.prenom.trim(),indicatif:initial.indicatif.trim().toUpperCase(),email:initial.email.trim(),langue:document.documentElement.lang==='en'?'EN':'FR'};
+ send.disabled=true;
+ notifySender('Envoi en cours…','Sending…');
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),45000);
+ let code='SERVICE_UNAVAILABLE';
+ try{
+  const response=await fetch(CONTACT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal});
+  const reply=await response.json();
+  if(response.ok && reply.success===true && reply.code==='MESSAGE_SENT') code=reply.code;
+  else if(['RATE_LIMIT','INVALID_DATA'].includes(reply.code)) code=reply.code;
+ }catch{ /* Conserver le texte en cas de coupure. */ }
+ finally{clearTimeout(timer);send.disabled=false;}
+ notifySender(...messages[code]);
+ if(code==='MESSAGE_SENT' && keys.every(k=>read(k)===initial[k])) contact.reset();
 });
+send.disabled=false;
 </script>
 </body></html>
