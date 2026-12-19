@@ -88,7 +88,10 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 #contact .note{font-size:15px;color:#365753;margin:0}
 #contact button{background:#126559;color:white;border:0;border-radius:6px;padding:13px 18px}
 #contact button:hover{background:#0b453e}
-#contact button:disabled{opacity:.65;cursor:wait}@media(max-width:850px){#contact{grid-template-columns:1fr;gap:16px;padding:26px 0}}</style>
+#contact button:disabled{opacity:.65;cursor:wait}@media(max-width:850px){#contact{grid-template-columns:1fr;gap:16px;padding:26px 0}}.radio-badge .club-frame img.ref-national{width:57%;height:81%;object-fit:contain;box-shadow:none;padding:0;border-radius:0}
+@media(min-width:851px){.radio-grid.radio-logos{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}}
+@media(max-width:850px){.radio-logos .radio-badge:last-child{grid-column:1/-1;justify-self:center}}
+</style>
 </head>
 <body>
 <header id="top"><div class="wrap">
@@ -173,15 +176,16 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 </form></section>
 </main>
 <footer><div class="wrap radio-base">
-<div class="radio-grid">
+<div class="radio-grid radio-logos" id="radio-logos">
 <a href="https://www.qrz.com/db/F4MAK" target="_blank" rel="noopener noreferrer" class="radio-badge"><img src="logo-f4mak.png" width="104" height="104" alt=""><strong>F4MAK</strong><span class="fr">Ma fiche QRZ</span><span class="en">My QRZ profile</span></a>
+<a href="https://web.r-e-f.org/" target="_blank" rel="noopener noreferrer" class="radio-badge"><span class="club-frame"><img class="ref-national" src="https://web.r-e-f.org/wp-content/uploads/2021/08/REF_LOGO-212x300.png" referrerpolicy="no-referrer" width="212" height="300" alt=""></span><strong>REF</strong><span class="fr">Réseau des Émetteurs Français</span><span class="en">French Amateur Radio Society</span></a>
 <a href="https://ref-51.fr/index.html#" target="_blank" rel="noopener noreferrer" class="radio-badge"><img src="https://ref-51.fr/ref-construction/img/logo-ref-51.webp" width="104" height="104" alt=""><strong>REF 51</strong><span class="fr">Section de la Marne</span><span class="en">Marne branch</span></a>
 <a href="https://f8kho.fr/" target="_blank" rel="noopener noreferrer" class="radio-badge"><span class="club-frame"><img class="f8kho-logo" src="https://f8kho.fr/wp-content/uploads/2026/05/logo-F8KHO.webp" width="104" height="104" alt=""></span><strong>F8KHO</strong><span class="fr">Radio-club de Fagnières</span><span class="en">Fagnières Radio Club</span></a>
 <a href="https://ref-51.fr/index.html#" target="_blank" rel="noopener noreferrer" class="radio-badge"><img src="https://ref-51.fr/ref-construction/img/logo-adrasec-51.webp" width="104" height="104" alt=""><strong>ADRASEC 51</strong><span class="fr">Sécurité civile</span><span class="en">Civil protection</span></a>
 </div>
 <div class="radio-grid radio-links">
 <div><h3><span class="fr">Sites officiels</span><span class="en">Official sites</span></h3><ul>
-<li><a href="https://www.r-e-f.org/" target="_blank" rel="noopener noreferrer"><span class="fr">REF · Réseau des Émetteurs Français</span><span class="en">REF · French amateur radio society</span></a></li>
+<li><a href="https://web.r-e-f.org/" target="_blank" rel="noopener noreferrer"><span class="fr">REF · Réseau des Émetteurs Français</span><span class="en">REF · French amateur radio society</span></a></li>
 <li><a href="https://www.anfr.fr/" target="_blank" rel="noopener noreferrer"><span class="fr">ANFR · Fréquences</span><span class="en">ANFR · Frequencies</span></a></li>
 <li><a href="https://www.iaru.org/" target="_blank" rel="noopener noreferrer">IARU</a></li>
 <li><a href="https://www.itu.int/" target="_blank" rel="noopener noreferrer"><span class="fr">UIT</span><span class="en">ITU</span></a></li>
