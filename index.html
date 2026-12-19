@@ -348,8 +348,11 @@ contact.addEventListener('submit',async event=>{
  }catch{ /* Conserver le texte en cas de coupure. */ }
  finally{clearTimeout(timer);send.disabled=false;}
  notifySender(...messages[code]);
+ if(code==='MESSAGE_SENT') window.f4makMesure?.('contact_envoye');
  if(code==='MESSAGE_SENT' && keys.every(k=>read(k)===initial[k])) contact.reset();
 });
 send.disabled=false;
 </script>
+
+<script src="mesure.js" defer></script>
 </body></html>
