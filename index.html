@@ -2,6 +2,21 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>
+// La langue demandée par le lien prime pour cette visite.
+const languageKey = 'f4mak-language';
+function preferredLanguage() {
+  const requested = new URLSearchParams(location.search).get('lang');
+  if (requested === 'fr' || requested === 'en') return requested;
+  try {
+    const saved = localStorage.getItem(languageKey);
+    if (saved === 'fr' || saved === 'en') return saved;
+  } catch {}
+  return /^fr(-|$)/i.test(navigator.language || '') ? 'fr' : 'en';
+}
+document.documentElement.lang = preferredLanguage();
+</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>F4MAK · Philippe à Corrobert — Station radioamateur</title>
 <link rel="icon" type="image/png" href="favicon.png">
@@ -232,15 +247,35 @@ for (const code of ['..-.','....-','--','.-','-.-']) {
 // Le changement de langue se fait sur place, sans recharger la page.
 const buttons = document.querySelectorAll('.languages button');
 document.querySelector('.logsearch').addEventListener('submit', e => { const c = e.target.call; c.value = c.value.trim().toUpperCase(); });
-for (const button of buttons) {
-  button.addEventListener('click', () => {
+function language(lang) {
+    const button = Array.from(buttons).find(b => b.lang === lang);
     document.documentElement.lang = button.lang;
     for (const option of document.querySelectorAll('#contact select option')) option.textContent = option.dataset[button.lang];
     document.title = button.lang === 'fr' ? 'F4MAK · Philippe à Corrobert — Station radioamateur' : 'F4MAK · Philippe in Corrobert — Amateur radio station';
     for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
     for (const img of document.querySelectorAll('img[data-alt-fr]')) img.alt = img.dataset['alt' + (button.lang === 'fr' ? 'Fr' : 'En')];
-  });
+    updateLinks(lang);
 }
+function updateLinks(lang) {
+  for (const link of document.querySelectorAll('a[href]')) {
+    const dest = new URL(link.href, location.href);
+    if (dest.origin !== location.origin || !/^\/f4mak\/(index|confidentialite|conditions|mentions-legales)\.html$/.test(dest.pathname)) continue;
+    dest.searchParams.set('lang', lang);
+    link.href = dest.href;
+  }
+}
+function chooseLanguage(lang) {
+  try { localStorage.setItem(languageKey, lang); } catch {}
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) {
+    url.searchParams.set('lang', lang);
+    try { history.replaceState(history.state, '', url); } catch {}
+  }
+  language(lang);
+}
+for (const button of buttons) button.addEventListener('click', () => chooseLanguage(button.lang));
+language(document.documentElement.lang);
+window.addEventListener('pageshow', event => { if (event.persisted) language(preferredLanguage()); });
 
 // Les deux horloges utilisent le même instant. Paris suit automatiquement l'heure d'été et d'hiver.
 function stationClock(timeZone) {
