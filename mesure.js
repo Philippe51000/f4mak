@@ -2,7 +2,7 @@
 // Si le serveur ne répond pas, le site continue normalement.
 (() => {
   'use strict';
-  const SERVEUR = 'https://philippe-serveur.tail6a5d37.ts.net:8443/public/mesure';
+  const SERVEUR = 'https://api.f4mak.fr/public/mesure';
   const CLE = 'f4mak-mesure';                    // ne contient que le refus, jamais un identifiant
   let refus = false, vue = '', cumul = 0, depuis = null, envoye = 0;
   window.f4makMesure = () => {};

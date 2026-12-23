@@ -17,7 +17,7 @@ for f in sorted(glob.glob("*.html")):
     for m in re.finditer(r'\sstyle="([^"]*)"', t):
         attrs.add(h(m.group(1)))
 
-SERVEUR = "https://philippe-serveur.tail6a5d37.ts.net:8443"
+SERVEUR = "https://api.f4mak.fr"
 csp = "; ".join([
     "default-src 'none'",
     "script-src 'self' " + " ".join(sorted(scripts)),
