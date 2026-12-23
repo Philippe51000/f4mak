@@ -44,9 +44,9 @@ h2,.place{font:700 clamp(25px,3vw,34px)/1.16 Georgia,serif;color:#126559;margin:
 .station{grid-template-columns:1.24fr 1fr}.station img{aspect-ratio:4/3;object-fit:contain}
 dl{margin:20px 0 0}dl div{padding:10px 0;border-top:1px solid #ccd9d5;display:grid;grid-template-columns:38% 1fr;gap:6px}dt{font-weight:600}dd{margin:0}
 footer{border-top:3px solid #deb660}.foot b{color:#ffda8b}
-@media(max-width:850px){.hero,.station,.updates{grid-template-columns:1fr;gap:24px;padding:30px 0}.station img{order:2}nav,.foot{gap:15px}.hero img{max-width:620px}.policy{padding:20px}dl div{font-size:15px}.morse{gap:9px}.morse i{width:6px;height:6px}.morse .dash{width:16px}}
+@media(max-width:850px){.hero,.station,.updates{grid-template-columns:1fr;gap:24px;padding:30px 0}.station img{order:2}nav,.foot{gap:15px}.hero img{max-width:620px}.policy,.latest{padding:20px}dl div{font-size:15px}.morse{gap:9px}.morse i{width:6px;height:6px}.morse .dash{width:16px}}
 @media(max-width:560px){nav>a:not(.brand){order:3}nav .languages{margin-left:auto}nav{gap:12px 18px}.brand{flex:1}body{font-size:16px}button{padding:9px}.foot b{width:100%}}
-.logsearch{padding:24px 0}.logsearch p{margin-bottom:20px}
+.updates .policy,.updates .latest{align-self:stretch}.latest{background:#fdf0d2;border-left:4px solid #c98a14;padding:26px 30px}.latest h2{margin-bottom:14px}#qso-list{list-style:none;margin:0;padding:0}#qso-list li{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid #ecd9a8;font-variant-numeric:tabular-nums}#qso-list li:last-child{border-bottom:0}#qso-list img{width:24px;height:18px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}#qso-list .nf{width:24px;height:18px;flex:none}#qso-list b{font:700 15px monospace;min-width:6.5em}.logsearch{padding:24px 0}.logsearch p{margin-bottom:20px}
 .logsearch .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.logsearch label{font-weight:600}
 .logsearch input{font:600 16px monospace;text-transform:uppercase;padding:9px 12px;border:1px solid #126559;border-radius:6px;width:11em;background:white;color:#122f38}
 .logsearch button{border-radius:6px;background:#126559;border-color:#126559;color:white}.logsearch button:hover{background:#0d4a41;color:white}
@@ -141,7 +141,7 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 <div class="en"><h2>QSL policy</h2><p>I confirm contacts <strong>exclusively through Logbook of The World (LoTW)</strong>.</p><p>Once our QSO is confirmed on LoTW, you can request a paper QSL card via the <a href="https://web.r-e-f.org/service-qsl/" target="_blank" rel="noopener noreferrer">REF QSL Bureau</a> or a digital card by email.</p></div>
 <p style="margin-top:20px;margin-bottom:0"><a class="action" href="https://lotw.arrl.org/lotwuser/" target="_blank" rel="noopener noreferrer"><span class="fr">Accéder à LoTW</span><span class="en">Open LoTW</span> ↗</a></p>
 </section>
-<section id="derniers" class="logsearch">
+<section id="derniers" class="latest">
 <h2><span class="fr">Derniers QSO</span><span class="en">Latest QSOs</span></h2>
 <ul id="qso-list"></ul>
 </section>
@@ -238,6 +238,7 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 </div>
 <div class="foot"><b>73 de Philippe, F4MAK</b><div class="credit"><span class="fr"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="conditions.html">Conditions d’utilisation</a></span><span class="en"><a href="mentions-legales.html?lang=en">Legal notice</a> · <a href="confidentialite.html?lang=en">Privacy</a> · <a href="conditions.html?lang=en">Terms of use</a></span><br><span class="fr">Site réalisé avec passion par Philippe · © 2026 F4MAK</span><span class="en">Made with passion by Philippe · © 2026 F4MAK</span></div><a href="#top"><span class="fr">Haut de page</span><span class="en">Back to top</span> ↑</a></div>
 </div></footer>
+<script src="drapeaux.js"></script>
 <script>
 // Chaque groupe de points et de traits représente une lettre ou un chiffre de F4MAK.
 for (const code of ['..-.','....-','--','.-','-.-']) {
@@ -359,8 +360,16 @@ async function loadQso() {
     if (!Array.isArray(rows)) throw new Error('Format invalide');
     list.replaceChildren(...rows.slice(0,10).map(q=>{
       const li=document.createElement('li');
+      const url=window.f4makDrapeau?window.f4makDrapeau(q.country):'';
+      let flag;
+      if (url) { flag=document.createElement('img'); flag.src=url; flag.alt=''; flag.width=24; flag.height=18; flag.loading='lazy'; }
+      else { flag=document.createElement('span'); flag.className='nf'; }
+      const call=document.createElement('b');
+      call.textContent=String(q.call||'');
       const t=String(q.qso_date_utc||'').replace('T',' ').slice(0,16);
-      li.textContent=[q.call,t&&t+' UTC',q.band,q.mode,q.country].filter(Boolean).join(' · ');
+      const rest=document.createElement('span');
+      rest.textContent=[t&&t+' UTC',q.band,q.mode,q.country].filter(Boolean).join(' · ');
+      li.append(flag,call,rest);
       return li;
     }));
   } catch { document.getElementById('derniers').hidden=true; }
