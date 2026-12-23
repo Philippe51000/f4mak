@@ -25,7 +25,7 @@ csp = "; ".join([
     "style-src-attr 'unsafe-hashes' " + " ".join(sorted(attrs)),
     "img-src 'self' data: https://web.r-e-f.org https://ref-51.fr https://f8kho.fr",
     f"connect-src 'self' {SERVEUR}",
-    "form-action 'self' https://clublog.org",
+    "form-action 'self'",
     "base-uri 'none'",
     "frame-ancestors 'none'",
     "object-src 'none'",
