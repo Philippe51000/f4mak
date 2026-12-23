@@ -144,6 +144,10 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 <input id="call" name="call" required maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="F4XYZ">
 <button type="submit"><span class="fr">Chercher</span><span class="en">Search</span> ↗</button></div>
 </form>
+<section id="derniers" class="logsearch">
+<h2><span class="fr">Derniers QSO</span><span class="en">Latest QSOs</span></h2>
+<ul id="qso-list"></ul>
+</section>
 <section id="qsl" class="policy">
 <div class="fr"><h2>Confirmation des QSO</h2><p>Je confirme mes contacts <strong>uniquement via Logbook of The World (LoTW)</strong>.</p><p>Après confirmation sur LoTW, tu peux me demander une carte QSL papier via le <a href="https://web.r-e-f.org/service-qsl/" target="_blank" rel="noopener noreferrer">bureau du REF</a> ou une carte numérique par e-mail.</p></div>
 <div class="en"><h2>QSL policy</h2><p>I confirm contacts <strong>exclusively through Logbook of The World (LoTW)</strong>.</p><p>Once our QSO is confirmed on LoTW, you can request a paper QSL card via the <a href="https://web.r-e-f.org/service-qsl/" target="_blank" rel="noopener noreferrer">REF QSL Bureau</a> or a digital card by email.</p></div>
@@ -343,6 +347,24 @@ async function refreshRadio() {
 refreshRadio();
 setInterval(refreshRadio,2000);
 document.addEventListener('visibilitychange',()=>{if (!document.hidden) refreshRadio();});
+
+async function loadQso() {
+  const list=document.getElementById('qso-list');
+  try {
+    const r=await fetch('https://api.f4mak.fr/public/qso',{credentials:'omit',referrerPolicy:'no-referrer'});
+    if (!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    const rows=Array.isArray(d)?d:d.qso;
+    if (!Array.isArray(rows)) throw new Error('Format invalide');
+    list.replaceChildren(...rows.slice(0,10).map(q=>{
+      const li=document.createElement('li');
+      const t=String(q.qso_date_utc||'').replace('T',' ').slice(0,16);
+      li.textContent=[q.call,t&&t+' UTC',q.band,q.mode,q.country].filter(Boolean).join(' · ');
+      return li;
+    }));
+  } catch { document.getElementById('derniers').hidden=true; }
+}
+loadQso();
 
 const contact = document.getElementById('contact-form');
 const send = contact.querySelector('button');
