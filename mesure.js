@@ -7,7 +7,8 @@
   let refus = false, vue = '', cumul = 0, depuis = null, envoye = 0;
   window.f4makMesure = () => {};
   try {
-    if (location.hostname !== 'philippe51000.github.io' || !location.pathname.startsWith('/f4mak')) return;
+    const gh = location.hostname === 'philippe51000.github.io' && location.pathname.startsWith('/f4mak');
+    if (!gh && location.hostname !== 'f4mak.fr') return;
 
     // Opposition : ?mesure=non (ou la case de la page Confidentialité) ; ?mesure=oui l'annule.
     const url = new URL(location.href), choix = url.searchParams.get('mesure');

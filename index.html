@@ -259,7 +259,7 @@ function language(lang) {
 function updateLinks(lang) {
   for (const link of document.querySelectorAll('a[href]')) {
     const dest = new URL(link.href, location.href);
-    if (dest.origin !== location.origin || !/^\/f4mak\/(index|confidentialite|conditions|mentions-legales)\.html$/.test(dest.pathname)) continue;
+    if (dest.origin !== location.origin || !/^(\/f4mak)?\/(index|confidentialite|conditions|mentions-legales)\.html$/.test(dest.pathname)) continue;
     dest.searchParams.set('lang', lang);
     link.href = dest.href;
   }
