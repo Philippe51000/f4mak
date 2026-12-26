@@ -103,7 +103,7 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 #contact button:disabled{opacity:.65;cursor:wait}@media(max-width:850px){#contact{grid-template-columns:1fr;gap:16px;padding:26px 0}}.radio-badge .club-frame img.ref-national{width:57%;height:81%;object-fit:contain;box-shadow:none;padding:0;border-radius:0}
 @media(min-width:851px){.radio-grid.radio-logos{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}}
 @media(max-width:850px){.radio-logos .radio-badge:last-child{grid-column:1/-1;justify-self:center}}
-.updates .policy{display:flex;flex-direction:column}.sep{position:relative;height:2px;margin:26px 0;background:linear-gradient(90deg,transparent,#126559 25%,#c98a14 50%,#126559 75%,transparent)}.sep::after{content:"";position:absolute;left:50%;top:-6px;width:10px;height:10px;margin-left:-7px;transform:rotate(45deg);background:#c98a14;border:2px solid #e2f0eb}#cherche-qso{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center;background:white;border:2px solid #126559;border-radius:12px;padding:26px 22px}#cherche-qso h3{margin:0;font-family:Georgia,serif;font-size:28px;line-height:1.25;color:#126559}#cherche-qso p{margin:0}#cherche-qso div{display:flex;flex-wrap:wrap;gap:10px}#cherche-qso input{flex:1 1 180px;min-width:0;font:700 22px monospace;text-align:center;text-transform:uppercase;padding:13px 12px;border:1px solid #126559;border-radius:8px;background:white;color:#122f38}#qsl #cherche-qso .action{flex:1 1 150px;margin:0;font-size:17px;border-radius:8px}#cherche-qso small{letter-spacing:.08em;color:#126559}</style>
+.updates .policy{display:flex;flex-direction:column}.sep{position:relative;height:2px;margin:26px 0;background:linear-gradient(90deg,transparent,#126559 25%,#c98a14 50%,#126559 75%,transparent)}.sep::after{content:"";position:absolute;left:50%;top:-6px;width:10px;height:10px;margin-left:-7px;transform:rotate(45deg);background:#c98a14;border:2px solid #e2f0eb}#cherche-qso{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center;background:white;border:2px solid #126559;border-radius:12px;padding:26px 22px}#cherche-qso h3{margin:0;font-family:Georgia,serif;font-size:28px;line-height:1.25;color:#126559}#cherche-qso p{margin:0}#cherche-qso div{display:flex;flex-wrap:wrap;gap:10px}#cherche-qso input{flex:1 1 180px;min-width:0;font:700 22px monospace;text-align:center;text-transform:uppercase;padding:13px 12px;border:1px solid #126559;border-radius:8px;background:white;color:#122f38}#qsl #cherche-qso .action{flex:1 1 150px;margin:0;font-size:17px;border-radius:8px}#cherche-qso small{letter-spacing:.08em;color:#126559}.updates .latest{display:flex;flex-direction:column}@media(min-width:851px){#qso-list{font-size:15px}#qso-list li{padding:4px 0;line-height:1.5}#qso-list b{min-width:5.5em}#stats .sep{margin:18px 0}}#stats{flex:1;display:flex;flex-direction:column}#stats[hidden]{display:none}#stats .sep::after{border-color:#fdf0d2}.chiffres{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;background:white;border:2px solid #c98a14;border-radius:12px;padding:16px}.chiffres h3{margin:0;padding:0;border:0;text-transform:none;letter-spacing:0;font:700 28px/1.25 Georgia,serif;color:#126559}.chiffres p{margin:4px 0 10px}.chiffres dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}.chiffres dl div{display:block;border:0;padding:0}.chiffres dd{margin:0;font:700 34px/1.2 Georgia,serif;color:#126559}.chiffres dt{font:600 14px system-ui;color:#122f38}</style>
 </head>
 <body>
 <header id="top"><div class="wrap">
@@ -149,6 +149,10 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 <section id="derniers" class="latest">
 <h2><span class="fr">Derniers QSO</span><span class="en">Latest QSOs</span></h2>
 <ul id="qso-list"></ul>
+<div id="stats" hidden><div class="sep" aria-hidden="true"></div>
+<div class="chiffres"><h3><span class="fr">Mon log en chiffres</span><span class="en">My log in figures</span></h3>
+<p><span class="fr">Uniquement les QSO confirmés sur LoTW</span><span class="en">LoTW-confirmed QSOs only</span></p>
+<dl><div><dd id="stat-qso"></dd><dt><span class="fr">QSO</span><span class="en">QSOs</span></dt></div><div><dd id="stat-pays"></dd><dt><span class="fr">Pays DXCC</span><span class="en">DXCC entities</span></dt></div><div><dd id="stat-bandes"></dd><dt><span class="fr">Bandes</span><span class="en">Bands</span></dt></div></dl></div></div>
 </section>
 </div>
 <section class="station" id="station">
@@ -374,6 +378,11 @@ async function loadQso() {
       li.append(flag,call,rest);
       return li;
     }));
+    const s=d.stats;
+    if (s && ['qso','pays','bandes'].every(k=>Number.isInteger(s[k]))) {
+      for (const k of ['qso','pays','bandes']) document.getElementById('stat-'+k).textContent=String(s[k]);
+      document.getElementById('stats').hidden=false;
+    }
   } catch { document.getElementById('derniers').hidden=true; }
 }
 loadQso();
