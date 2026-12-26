@@ -152,7 +152,7 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 <div id="stats" hidden><div class="sep" aria-hidden="true"></div>
 <div class="chiffres"><h3><span class="fr">Mon log en chiffres</span><span class="en">My log in figures</span></h3>
 <p><span class="fr">Uniquement les QSO confirmés sur LoTW</span><span class="en">LoTW-confirmed QSOs only</span></p>
-<dl><div><dd id="stat-qso"></dd><dt><span class="fr">QSO</span><span class="en">QSOs</span></dt></div><div><dd id="stat-pays"></dd><dt><span class="fr">Pays DXCC</span><span class="en">DXCC entities</span></dt></div><div><dd id="stat-bandes"></dd><dt><span class="fr">Bandes</span><span class="en">Bands</span></dt></div></dl></div></div>
+<dl><div><dd id="stat-qso"></dd><dt><span class="fr">QSO</span><span class="en">QSOs</span></dt></div><div><dd id="stat-pays"></dd><dt><span class="fr">Pays DXCC</span><span class="en">DXCC entities</span></dt></div><div><dd id="stat-departements"></dd><dt><span class="fr">Départements français</span><span class="en">French departments</span></dt></div></dl></div></div>
 </section>
 </div>
 <section class="station" id="station">
@@ -379,8 +379,8 @@ async function loadQso() {
       return li;
     }));
     const s=d.stats;
-    if (s && ['qso','pays','bandes'].every(k=>Number.isInteger(s[k]))) {
-      for (const k of ['qso','pays','bandes']) document.getElementById('stat-'+k).textContent=String(s[k]);
+    if (s && ['qso','pays','departements'].every(k=>Number.isInteger(s[k]))) {
+      for (const k of ['qso','pays','departements']) document.getElementById('stat-'+k).textContent=String(s[k]);
       document.getElementById('stats').hidden=false;
     }
   } catch { document.getElementById('derniers').hidden=true; }
