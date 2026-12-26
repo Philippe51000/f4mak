@@ -15,20 +15,124 @@ function preferredLanguage() {
 document.documentElement.lang = preferredLanguage();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Recherche QSO · QSO search | F4MAK</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#fffdf8;color:#102e39;font:17px/1.65 system-ui}header{background:linear-gradient(110deg,#102e39,#155852);color:white;border-bottom:4px solid #deb660;padding:24px 0}main,nav,footer{width:min(90%,800px);margin:auto}nav,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav a{color:#ffda8b;font-weight:bold;text-decoration:none}button{background:none;color:white;border:1px solid #ffda8b;padding:9px 13px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#ffda8b;color:#102e39}main{padding:36px 0}h1,h2{line-height:1.2;color:#10544f}h1{font-size:clamp(28px,5vw,43px);margin:8px 0}h2{font-size:22px;margin:32px 0 8px}p{margin:0}a{color:#075b50}small{color:#70541b}footer{border-top:1px solid #deb660;padding:24px 0}html[lang=fr] .en,html[lang=en] .fr{display:none}input{font:600 17px monospace;text-transform:uppercase;padding:9px 12px;border:1px solid #126559;border-radius:6px;width:11em}form button{font:600 16px system-ui;padding:10px 18px;border:0;border-radius:6px;background:#126559;color:white;cursor:pointer}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #ddd}td:first-child{white-space:nowrap}</style></head>
-<body><header><nav><a href="index.html">F4MAK &nbsp; / &nbsp; CONTACT</a><div><button lang="fr" aria-pressed="true">Français</button> <button lang="en" aria-pressed="false">English</button></div></nav></header><main>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122f38;background:#faf9f4;font:17px/1.6 system-ui,sans-serif}
+html[lang=fr] .en,html[lang=en] .fr{display:none}
+header,footer{background:#102e39;color:white}header{border-bottom:4px solid #deb660}
+.wrap{width:min(90%,1200px);margin:auto}nav,.foot,.languages{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav,.foot{padding:20px 0;font-size:15px}nav{border-bottom:1px solid #ffffff35}
+.brand,.foot b{margin-right:auto}.brand{font:bold 23px Arial;letter-spacing:1px}
+a{color:inherit;text-underline-offset:5px}nav a,.action{text-decoration:none}nav a:hover{text-decoration:underline}
+.languages{gap:0}button,.action{font:600 15px system-ui;padding:10px 15px;border:1px solid #ffda8b;background:none;color:white;cursor:pointer}
+button:first-child{border-radius:6px 0 0 6px}button:last-child{border-radius:0 6px 6px 0}
+button[aria-pressed=true],.action{color:#102e39;background:#ffda8b}.action{display:inline-block;border-radius:6px}
+button:hover,.action:hover{background:#fff0c8;color:#102e39}:focus-visible{outline:3px solid #28b6c1;outline-offset:4px}
+.hero,.station,.updates{display:grid;grid-template-columns:1fr 1.24fr;align-items:center;gap:5%;padding:48px 0}
+.hero img,.station img{display:block;width:100%;height:auto;border-radius:12px}
+h1{font:700 clamp(54px,7vw,98px)/1 Arial;letter-spacing:-.045em;margin:12px 0}
+small,time{font:700 13px/1.6 monospace;letter-spacing:2px;color:#ffda8b}time,.station small{color:#765015}
+.morse{display:flex;gap:14px;margin:17px 0 23px;align-items:center}.morse span{display:flex;gap:4px}.morse i{background:#ffca60;border-radius:5px;width:7px;height:7px}.morse .dash{width:21px}
+h2,.place{font:700 clamp(25px,3vw,34px)/1.16 Georgia,serif;color:#126559;margin:8px 0 16px}.place{color:white;font-style:italic;font-weight:400;font-size:25px}p{margin:0 0 15px}p:last-child{margin-bottom:0}
+.updates{align-items:start;position:relative;border-bottom:3px solid;border-image:linear-gradient(90deg,transparent,#126559 25%,#c98a14 50%,#126559 75%,transparent) 1}.updates::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;margin-left:-7px;transform:rotate(45deg);background:#c98a14;border:3px solid #faf9f4;box-shadow:0 0 0 2px #126559}.policy{background:#e2f0eb;border-left:4px solid #126559;padding:26px 30px}
+.station{grid-template-columns:1.24fr 1fr}.station img{aspect-ratio:4/3;object-fit:contain}
+dl{margin:20px 0 0}dl div{padding:10px 0;border-top:1px solid #ccd9d5;display:grid;grid-template-columns:38% 1fr;gap:6px}dt{font-weight:600}dd{margin:0}
+footer{border-top:3px solid #deb660}.foot b{color:#ffda8b}
+@media(max-width:850px){.hero,.station,.updates{grid-template-columns:1fr;gap:24px;padding:30px 0}.station img{order:2}nav,.foot{gap:15px}.hero img{max-width:620px}.policy,.latest{padding:20px}dl div{font-size:15px}.morse{gap:9px}.morse i{width:6px;height:6px}.morse .dash{width:16px}}
+@media(max-width:560px){nav>a:not(.brand){order:3}nav .languages{margin-left:auto}nav{gap:12px 18px}.brand{flex:1}body{font-size:16px}button{padding:9px}.foot b{width:100%}}
+.updates .policy,.updates .latest{align-self:stretch}.latest{background:#fdf0d2;border-left:4px solid #c98a14;padding:26px 30px}.latest h2{margin-bottom:14px}#qsl .action{margin:0 8px 8px 0}#qso-list{list-style:none;margin:0;padding:0}#qso-list li{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid #ecd9a8;font-variant-numeric:tabular-nums}#qso-list li:last-child{border-bottom:0}#qso-list img{width:24px;height:18px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}#qso-list .nf{width:24px;height:18px;flex:none}#qso-list b{font:700 15px monospace;min-width:6.5em}.logsearch p{margin-bottom:20px}
+html[lang=fr] label.en,html[lang=en] label.fr{display:none}
+.brand img{display:block;width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 2px #deb660}
+@media(max-width:560px){.brand img{width:52px;height:52px}nav .languages{order:1}nav::after{content:"";order:2;width:100%}}
+
+/* Pied de page radioamateur */
+.radio-base{padding:36px 0 0}
+.radio-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.radio-base a{text-decoration:none}
+.radio-base a:hover,.radio-base a:focus-visible{color:#ffda8b;text-decoration:underline}
+.radio-badge{text-align:center;display:flex;flex-direction:column;align-items:center}
+.radio-badge img,.radio-badge .club-frame{display:block;width:104px;height:104px;object-fit:contain;background:white;border-radius:50%;padding:5px;box-shadow:0 0 0 2px #deb660;transition:box-shadow .2s}
+.radio-badge .club-frame{display:grid;place-items:center;padding:0;overflow:visible}
+.radio-badge .club-frame img.f8kho-logo{width:70%;height:auto;padding:0;border-radius:0;box-shadow:none}
+.radio-badge:first-child img{background:#080808;padding:0}
+.radio-badge:hover .club-frame,.radio-badge:focus-visible .club-frame,.radio-badge:hover img,.radio-badge:focus-visible img{box-shadow:0 0 0 2px #ffda8b,0 0 23px #ffca6066}
+.radio-badge strong{font-size:18px;margin:12px 0 0;letter-spacing:1px}
+.radio-badge span{font-size:14px;color:#cbdedc}
+.radio-links{margin:34px 0 28px}
+.radio-links h3{margin:0 0 10px;border-bottom:1px solid #bca26b;padding-bottom:9px;color:#ffda8b;font:700 14px/1.5 system-ui;text-transform:uppercase;letter-spacing:1.3px}
+.radio-links ul{list-style:none;padding:0;margin:0}
+.radio-links a{display:block;font-size:15px;line-height:1.4;padding:6px 0 6px 15px;position:relative}
+.radio-links a:before{content:"›";color:#ffda8b;position:absolute;left:0;font-weight:bold}
+.radio-base .foot{border-top:1px solid #ffffff40;justify-content:space-between}
+.radio-base .foot span{color:#d1dfdf}
+@media(max-width:850px){.radio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.radio-links a{padding-block:10px}.radio-base .foot{gap:12px}}
+@media(max-width:480px){.radio-badge img,.radio-badge .club-frame{width:84px;height:84px}.radio-links h3{font-size:12px;letter-spacing:.5px}.radio-links a{font-size:14px;overflow-wrap:anywhere}.radio-base .foot b{width:auto}.radio-base .credit{order:3;width:100%}}
+@media(max-width:350px){.radio-links{grid-template-columns:1fr}}
+@media(max-width:560px){.languages button{padding:9px 6px;font-size:14px}.languages{gap:0}}
+
+/* Informations de la station */
+.onair{border:1px solid #bfd4ce;border-radius:12px;background:white;overflow:hidden;margin-top:30px}
+ .radio-status{background:linear-gradient(110deg,#102e39,#10544f);color:white;text-align:center;padding:17px 10px;border-top:2px solid #deb660;overflow-wrap:anywhere}
+#radio-label{font:750 17px/1.5 system-ui;letter-spacing:.04em}
+#radio-label:before{content:"";display:inline-block;width:11px;height:11px;background:currentColor;color:#e5ecee;border-radius:50%;margin-right:12px}
+[data-state=on] #radio-label:before{color:#56edac;animation:radioPulse 2.4s infinite}
+[data-state=ecoute] #radio-label:before{color:#ffad53;animation:radioPulse 3.8s infinite}
+[data-state=off] #radio-label:before{color:#ff736e}
+@keyframes radioPulse{from{box-shadow:0 0 0 0 currentColor}70%,to{box-shadow:0 0 0 8px transparent}}
+@media(prefers-reduced-motion:reduce){.radio-status #radio-label:before{animation:none}}
+#radio-freq{color:#ffda8b;font:700 19px/1.7 ui-monospace,monospace}
+#radio-times{color:#d5ebe7;font:14px/1.6 system-ui}
+.readings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;padding:18px 0}
+.readings>div+div{border-left:1px solid #d5e0dc}.metric-label{color:#35615c;font:600 15px/1.6 system-ui}.metric-label img{vertical-align:middle}
+.readings strong,.readings time{display:block;color:#102e39;font:700 clamp(20px,3vw,30px)/1.4 ui-monospace,monospace;letter-spacing:0;font-variant-numeric:tabular-nums}
+@media(max-width:680px){.readings{grid-template-columns:1fr 1fr;row-gap:16px}.readings>div:nth-child(3){border:0}.metric-label{font-size:14px}.onair{margin-top:20px}}
+#contact{border-top:1px solid #bfd4ce;padding:42px 0;display:grid;grid-template-columns:1fr 1.24fr;gap:5%}
+#contact small{color:#765015}
+#contact form{min-width:0;background:#e2f0eb;border-left:4px solid #126559;padding:clamp(16px,3vw,32px);display:grid;gap:16px}
+#contact label{display:block;font-weight:600;min-width:0}
+#contact label{min-width:0}#contact input,#contact select,#contact textarea{width:100%;display:block;padding:10px 12px;border:1px solid #72958e;border-radius:6px;color:#102e39;background:white;margin-top:5px;font:16px/1.5 system-ui;resize:vertical}
+#contact .note{font-size:15px;color:#365753;margin:0}
+#contact button{background:#126559;color:white;border:0;border-radius:6px;padding:13px 18px}
+#contact button:hover{background:#0b453e}
+#contact button:disabled{opacity:.65;cursor:wait}@media(max-width:850px){#contact{grid-template-columns:1fr;gap:16px;padding:26px 0}}.radio-badge .club-frame img.ref-national{width:57%;height:81%;object-fit:contain;box-shadow:none;padding:0;border-radius:0}
+@media(min-width:851px){.radio-grid.radio-logos{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}}
+@media(max-width:850px){.radio-logos .radio-badge:last-child{grid-column:1/-1;justify-self:center}}
+.recherche{padding:36px 0}.recherche input{font:600 17px monospace;text-transform:uppercase;padding:9px 12px;border:1px solid #126559;border-radius:6px;width:11em}.recherche form button{font:600 16px system-ui;padding:10px 18px;border:0;border-radius:6px;background:#126559;color:white;cursor:pointer}.recherche table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.recherche th,.recherche td{text-align:left;padding:6px 8px;border-bottom:1px solid #ddd}.recherche td:first-child{white-space:nowrap}.recherche h1{font-size:34px;line-height:1.2;margin:0 0 12px}.pied{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:20px;padding-bottom:20px}</style></head>
+<body><header id="top"><div class="wrap">
+<nav><a class="brand" href="index.html#top"><img src="logo-f4mak.png" width="64" height="64" alt="F4MAK"></a>
+<a href="index.html#derniers">Log</a>
+<a href="index.html#qsl">QSL</a><a href="index.html#station">Station</a><a href="index.html#contact">Contact</a>
+<div class="languages"><button type="button" lang="fr" aria-pressed="true"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%203%202%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%200h3v2H0z%22%2F%3E%3Cpath%20fill%3D%22%23002654%22%20d%3D%22M0%200h1v2H0z%22%2F%3E%3Cpath%20fill%3D%22%23ed2939%22%20d%3D%22M2%200h1v2H2z%22%2F%3E%3C%2Fsvg%3E" alt="" width="22" style="display:inline-block;width:22px;height:auto;vertical-align:middle;margin-right:6px;box-shadow:0 0 0 1px #0002" />Français</button><button type="button" lang="en" aria-pressed="false"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2060%2030%22%3E%3Cpath%20fill%3D%22%23012169%22%20d%3D%22M0%200h60v30H0z%22%2F%3E%3Cpath%20stroke%3D%22white%22%20stroke-width%3D%226%22%20d%3D%22M0%200L60%2030M0%2030L60%200%22%2F%3E%3Cpath%20stroke%3D%22%23C8102E%22%20stroke-width%3D%222%22%20d%3D%22M0%201.12L30%2016.12M30%2013.88L60%2028.88M0%2028.88L30%2013.88M30%2016.12L60%201.12%22%2F%3E%3Cpath%20stroke%3D%22white%22%20stroke-width%3D%2210%22%20d%3D%22M30%200v30M0%2015h60%22%2F%3E%3Cpath%20stroke%3D%22%23C8102E%22%20stroke-width%3D%226%22%20d%3D%22M30%200v30M0%2015h60%22%2F%3E%3C%2Fsvg%3E" alt="" width="22" style="display:inline-block;width:22px;height:auto;vertical-align:middle;margin-right:6px;box-shadow:0 0 0 1px #0002" />English</button></div>
+</nav>
+<div class="hero"><div>
+<small><span class="fr">FRANCE / MARNE (51) / CHAMPAGNE</span><span class="en">FRANCE / MARNE (51) / CHAMPAGNE REGION</span></small>
+<h1>F4MAK</h1>
+<div class="morse" aria-hidden="true"></div>
+<div class="fr"><p class="place">Philippe à Corrobert, en Champagne</p><p>Bienvenue à ma station ! Radioamateur depuis janvier 2025, je partage mon temps entre les essais d’antennes, les contacts sur l’air et l’informatique.</p></div>
+<div class="en"><p class="place">Philippe in Corrobert, Champagne</p><p>Welcome to my station! I earned my amateur radio licence in January 2025. I enjoy testing antennas, meeting other operators on the air and working on computer projects.</p></div>
+</div><img src="Portrait_F4MAK_2026.jpg" width="1200" height="675" alt="Portrait de Philippe, F4MAK" data-alt-fr="Portrait de Philippe, F4MAK" data-alt-en="Portrait of Philippe, F4MAK"></div></div></header><main class="wrap recherche">
 <article lang="fr" class="fr"><h1>Cherche ton QSO</h1><p>Tape ton indicatif exact (un indicatif en /P se cherche avec /P) pour voir nos contacts et leur confirmation LoTW.</p></article>
 <article lang="en" class="en"><h1>Find our QSO</h1><p>Enter your exact callsign (search a /P callsign with /P) to see our contacts and their LoTW confirmation.</p></article>
 <form id="recherche"><label for="call"><span lang="fr" class="fr">Indicatif</span><span lang="en" class="en">Callsign</span></label>
 <input id="call" required maxlength="15" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="F4XYZ">
 <button type="submit"><span lang="fr" class="fr">Chercher</span><span lang="en" class="en">Search</span></button></form>
 <div id="resultat" aria-live="polite"></div>
-</main><footer><a href="index.html#contact">← Contact</a><a class="fr" href="conditions.html">Conditions d’utilisation</a><a class="en" href="conditions.html?lang=en">Terms of use</a><a class="fr" href="confidentialite.html">Confidentialité</a><a class="en" href="confidentialite.html?lang=en">Privacy</a></footer>
+</main><footer><div class="wrap pied"><a href="index.html#contact">← Contact</a><a class="fr" href="conditions.html">Conditions d’utilisation</a><a class="en" href="conditions.html?lang=en">Terms of use</a><a class="fr" href="confidentialite.html">Confidentialité</a><a class="en" href="confidentialite.html?lang=en">Privacy</a></div></footer>
 <script>
+// Chaque groupe de points et de traits représente une lettre ou un chiffre de F4MAK.
+for (const code of ['..-.','....-','--','.-','-.-']) {
+  const group = document.createElement('span');
+  for (const signal of code) {
+    const mark = document.createElement('i');
+    if (signal === '-') mark.className = 'dash';
+    group.append(mark);
+  }
+  document.querySelector('.morse').append(group);
+}
 const buttons = document.querySelectorAll('button[lang]');
 function language(lang) {
   document.documentElement.lang = lang;
   for (const b of buttons) b.setAttribute('aria-pressed',String(b.lang === lang));
+  for (const img of document.querySelectorAll('img[data-alt-fr]')) img.alt = img.dataset['alt' + (lang === 'fr' ? 'Fr' : 'En')];
   updateLinks(lang);
 }
 function updateLinks(lang) {
