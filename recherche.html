@@ -248,5 +248,11 @@ document.getElementById('recherche').addEventListener('submit', async event => {
     if (essai === dernier) message('Recherche indisponible pour le moment.', 'Search is unavailable for now.');
   }
 });
+// Indicatif reçu de la page d'accueil : la recherche se lance seule.
+const recu = location.hash.slice(1);
+if (recu) {
+  try { document.getElementById('call').value = decodeURIComponent(recu); } catch {}
+  document.getElementById('recherche').requestSubmit();
+}
 </script>
 </body></html>
