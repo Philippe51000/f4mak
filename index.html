@@ -103,7 +103,7 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 #contact button:disabled{opacity:.65;cursor:wait}@media(max-width:850px){#contact{grid-template-columns:1fr;gap:16px;padding:26px 0}}.radio-badge .club-frame img.ref-national{width:57%;height:81%;object-fit:contain;box-shadow:none;padding:0;border-radius:0}
 @media(min-width:851px){.radio-grid.radio-logos{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}}
 @media(max-width:850px){.radio-logos .radio-badge:last-child{grid-column:1/-1;justify-self:center}}
-</style>
+#cherche-qso label{display:block;font-weight:600;margin:12px 0 6px}#cherche-qso div{display:flex;flex-wrap:wrap;gap:8px}#cherche-qso input{font:600 16px monospace;text-transform:uppercase;padding:9px 12px;border:1px solid #126559;border-radius:6px;width:11em;background:white;color:#122f38}#qsl #cherche-qso .action{margin:0}</style>
 </head>
 <body>
 <header id="top"><div class="wrap">
@@ -136,7 +136,10 @@ html[lang=fr] label.en,html[lang=en] label.fr{display:none}
 <section id="qsl" class="policy">
 <div class="fr"><h2>Confirmation des QSO</h2><p>Je confirme mes contacts <strong>uniquement via Logbook of The World (LoTW)</strong>.</p><p>Après confirmation sur LoTW, tu peux me demander une carte QSL papier via le <a href="https://web.r-e-f.org/service-qsl/" target="_blank" rel="noopener noreferrer">bureau du REF</a> ou une carte numérique par e-mail.</p></div>
 <div class="en"><h2>QSL policy</h2><p>I confirm contacts <strong>exclusively through Logbook of The World (LoTW)</strong>.</p><p>Once our QSO is confirmed on LoTW, you can request a paper QSL card via the <a href="https://web.r-e-f.org/service-qsl/" target="_blank" rel="noopener noreferrer">REF QSL Bureau</a> or a digital card by email.</p></div>
-<p style="margin-top:20px;margin-bottom:0"><a class="action" href="https://lotw.arrl.org/lotwuser/" target="_blank" rel="noopener noreferrer"><span class="fr">Accéder à LoTW</span><span class="en">Open LoTW</span> ↗</a> <a class="action" href="recherche.html" target="_blank" rel="noopener"><span class="fr">Chercher ton indicatif</span><span class="en">Search your callsign</span> ↗</a></p>
+<p style="margin-top:20px;margin-bottom:0"><a class="action" href="https://lotw.arrl.org/lotwuser/" target="_blank" rel="noopener noreferrer"><span class="fr">Accéder à LoTW</span><span class="en">Open LoTW</span> ↗</a></p>
+<form id="cherche-qso"><label for="qso-call"><span class="fr">Chercher ton indicatif</span><span class="en">Search your callsign</span></label>
+<div><input id="qso-call" required maxlength="15" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="F4XYZ">
+<button type="submit" class="action"><span class="fr">Rechercher</span><span class="en">Search</span> ↗</button></div></form>
 </section>
 <section id="derniers" class="latest">
 <h2><span class="fr">Derniers QSO</span><span class="en">Latest QSOs</span></h2>
@@ -239,6 +242,12 @@ for (const code of ['..-.','....-','--','.-','-.-']) {
   }
   document.querySelector('.morse').append(group);
 }
+// La recherche s'ouvre dans un nouvel onglet ; l'indicatif passe après « # », qui n'est pas envoyé à l'hébergeur.
+document.getElementById('cherche-qso').addEventListener('submit', e => {
+  e.preventDefault();
+  const call = document.getElementById('qso-call').value.trim().toUpperCase();
+  window.open('recherche.html#' + encodeURIComponent(call), '_blank', 'noopener');
+});
 // Le changement de langue se fait sur place, sans recharger la page.
 const buttons = document.querySelectorAll('.languages button');
 function language(lang) {
